@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
-    <title>Dash</title>
+    <title>Dashboard</title>
 </head>
 <body>
-<h1>Dashborad</h1>
+@extends('layouts.stock_layout')
 
-@include('nav')
-<form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="button-logout">Logout</button>
-            </form>
+@section('title', 'Dashboard')
+
+
+
+
+
 </body>
 </html>
+

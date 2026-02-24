@@ -18,6 +18,9 @@ class Controller extends BaseController
         return view('dash');
     }
 
+    public function history() {
+        return view('history');
+    }
 
 }
 
