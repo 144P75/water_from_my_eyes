@@ -23,8 +23,8 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dash');
-    })->name('dash');
+        return view('dashboard');
+    })->name('dashboard');
 
 
 
