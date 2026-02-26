@@ -35,4 +35,4 @@ Route::middleware([
 
 Route::get('/dash', [Controller::class, 'dash'])->name('dash');
 
-
+Route::get('/history', [Controller::class, 'history'])->name('history');
