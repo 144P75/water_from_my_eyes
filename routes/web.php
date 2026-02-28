@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\history2;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -40,4 +42,4 @@ Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
 Route::get('/sales', [Controller::class, 'sales'])->name('sales');
 Route::get('/customers', [Controller::class, 'customers'])->name('customers');
 Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
-
+Route::get('/history2', [history2::class, 'his2'])->name('history2');

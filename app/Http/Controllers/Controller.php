@@ -38,7 +38,7 @@ class Controller extends BaseController
         return view('suppliers');
     }
 
-
+    
 
 }
 
