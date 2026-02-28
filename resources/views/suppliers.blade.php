@@ -13,6 +13,8 @@
 @section('title', 'Suppliers')
 @section('content')
 <h1>Suppliers Page</h1>
+
+
 @endsection
 </body>
 </html>
