@@ -109,7 +109,14 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="bg-slate-50 rounded-xl p-4 text-center">
                 <form method="POST" action="{{ route('logout') }}">
                 @csrf
+                {{--
+                <x-responsive-nav-link href="{{ route('logout') }}"
+                                   @click.prevent="$root.submit();">
+                        {{ __('Log Out') }}
+                    </x-responsive-nav-link>
+                --}}
                 <button type="submit" class="button-logout ">Logout</button>
+
             </form>
             </div>
         </div>
