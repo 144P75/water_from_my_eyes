@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="flex h-screen overflow-hidden">
 
     {{-- ================= SIDEBAR ================= --}}
-    <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <aside class="w-64 bg-white border-r border-slate-200  flex flex-col shrink-0">
     @php
     function active($route) {
         return request()->routeIs($route)
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {{-- Support --}}
         <div class="p-4 mt-auto ">
-            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-4 text-center">
+            <div class="bg-slate-50 rounded-xl p-4 text-center">
                 <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="button-logout ">Logout</button>
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <main class="flex-1 overflow-y-auto">
 
         {{-- HEADER --}}
-        <header class="sticky top-0 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between">
+        <header class="sticky top-0 z-10 bg-white backdrop-blur border-b border-slate-200 px-8 py-4 flex justify-between">
 
             {{-- Search
             <input type="text"
