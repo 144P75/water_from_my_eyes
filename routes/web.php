@@ -42,6 +42,7 @@ Route::middleware([
     Route::get('/sales', [Controller::class, 'sales'])->name('sales');
     Route::get('/customers', [Controller::class, 'customers'])->name('customers');
     Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
+    Route::get('/history2', [history2::class, 'his2'])->name('history2');
 });
 
 /*
@@ -53,3 +54,4 @@ Route::get('/sales', [Controller::class, 'sales'])->name('sales');
 Route::get('/customers', [Controller::class, 'customers'])->name('customers');
 Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
 Route::get('/history2', [history2::class, 'his2'])->name('history2');
+*/
