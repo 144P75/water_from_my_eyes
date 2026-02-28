@@ -22,6 +22,24 @@ class Controller extends BaseController
         return view('history');
     }
 
+    public function inventory() {
+        return view('inventory');
+    }
+
+    public function sales() {
+        return view('sale');
+    }
+
+    public function customers() {
+        return view('customer');
+    }
+
+    public function suppliers() {
+        return view('suppliers');
+    }
+
+
+
 }
 
 

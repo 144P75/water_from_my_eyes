@@ -19,22 +19,52 @@
     </style>
 
     @stack('styles')
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function updateClock() {
+        const now = new Date();
+
+        const datetime = now.toLocaleString('th-TH', {
+            dateStyle: 'full',
+            timeStyle: 'medium'
+        });
+
+        document.getElementById('clock').textContent = datetime;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+});
+</script>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+
+<body class="bg-background-light text-slate-900">
+
+
 
 <div class="flex h-screen overflow-hidden">
 
     {{-- ================= SIDEBAR ================= --}}
     <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    @php
+    function active($route) {
+        return request()->routeIs($route)
+            ? 'bg-blue-300/40 font-semibold text-blue-600'
+            : 'hover:bg-slate-100';
+    }
+    @endphp
 
-        {{-- Logo --}}
         <div class="p-6 flex items-center gap-3">
+
             <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <span class="material-icons text-white">local_bar</span>
+
             </div>
-            <h1 class="font-extrabold text-xl">
-                Wholesale<span class="text-primary">Bev</span>
+            <h1 class=" font-extrabold text-xl">
+                <span class="text-primary">Stock<span class="text-blue-600">gay</span></span>
             </h1>
         </div>
 
@@ -42,32 +72,32 @@
         <nav class="flex-1 px-4 py-4 space-y-1">
 
             <a href="{{ route('dash') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+               class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('dash') }} ">
                 <span class="material-icons">dashboard</span>
                 Dashboard
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+            <a href="{{ route('inventory') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('inventory') }}">
                 <span class="material-icons">inventory_2</span>
                 Inventory
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+            <a href="{{ route('sales') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('sales') }}">
                 <span class="material-icons">point_of_sale</span>
                 Sales
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+            <a href="{{ route('customers') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('customers') }}">
                 <span class="material-icons">group</span>
                 Customers
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-                <span class="material-icons">History</span>
+            <a href="{{ route('history') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('history') }}">
+                <span class="material-icons">history</span>
                 History
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+            <a href="{{ route('suppliers') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('suppliers') }}">
                 <span class="material-icons">supervisor_account</span>
                 Suppliers
             </a>
@@ -75,11 +105,11 @@
         </nav>
 
         {{-- Support --}}
-        <div class="p-4 mt-auto">
-            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-4">
+        <div class="p-4 mt-auto ">
+            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-4 text-center">
                 <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="button-logout">Logout</button>
+                <button type="submit" class="button-logout ">Logout</button>
             </form>
             </div>
         </div>
@@ -93,23 +123,31 @@
         {{-- HEADER --}}
         <header class="sticky top-0 z-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between">
 
-            {{-- Search --}}
+            {{-- Search
             <input type="text"
                    placeholder="Search..."
                    class="bg-slate-100 dark:bg-slate-800 rounded-full px-4 py-2 text-sm w-80">
+            --}}
+            <div class="flex items-center gap-3">
+                <h4 class="text-2xl font-bold">@yield('title')</h4>
+            </div>
 
             {{-- Profile --}}
+
+{{--
             <div class="flex items-center gap-3">
                 <span class="material-icons">notifications</span>
 
-                <div class="text-right hidden sm:block">
-                    <p class="text-sm font-bold">Admin</p>
-                    <p class="text-xs text-slate-400">Administrator</p>
+--}}
+                <div>
+                    <span id="clock" class="" ></span>
                 </div>
 
-                <img src="https://i.pravatar.cc/40"
-                     class="w-10 h-10 rounded-full">
-            </div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-bold">Name</p>
+                    <p class="text-xs text-slate-400">Role</p>
+                </div>
+
 
         </header>
 

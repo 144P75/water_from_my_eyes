@@ -36,3 +36,8 @@ Route::middleware([
 Route::get('/dash', [Controller::class, 'dash'])->name('dash');
 
 Route::get('/history', [Controller::class, 'history'])->name('history');
+Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
+Route::get('/sales', [Controller::class, 'sales'])->name('sales');
+Route::get('/customers', [Controller::class, 'customers'])->name('customers');
+Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
+

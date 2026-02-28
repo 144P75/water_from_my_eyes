@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
     <title>Document</title>
 </head>
 <body>
-    <h1>History</h1>
+@extends('layouts.stock_layout')
+
+@section('title', 'History')
+@section('content')
+<h1>History Page</h1>
+@endsection
 </body>
 </html>
