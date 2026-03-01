@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             <a href="{{ route('suppliers') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('suppliers') }}">
                 <span class="material-icons">supervisor_account</span>
-                Suppliers
+                Stock in
             </a>
 
         </nav>
