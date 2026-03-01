@@ -12,9 +12,11 @@ class CategoryController extends Controller
         $categories = Category::all();
         return view('inventory', compact('categories'));
     }
+
     public function inventoryFirst()
     {
         $categories = Category::all();
         return view('first_inventory', compact('categories'));
     }
+
 }
