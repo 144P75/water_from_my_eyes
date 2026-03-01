@@ -72,10 +72,10 @@
 <span class="material-icons-outlined">expand_more</span>
 </div>
 </div>
-<button class="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg shadow-sm transition-colors duration-200 font-medium text-sm">
-<span class="material-icons-outlined text-lg">add</span>
-            Add Customer
-        </button>
+<a href="{{ route('addcus') }}" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg shadow-sm transition-colors duration-200 font-medium text-sm">
+    <span class="material-icons-outlined text-lg">add</span>
+    Add Customer
+</a>
 </div>
 </div>
 <div class="overflow-x-auto">

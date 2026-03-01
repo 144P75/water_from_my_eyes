@@ -37,7 +37,9 @@ class Controller extends BaseController
     public function suppliers() {
         return view('suppliers');
     }
-
+    public function addcus() {
+        return view('addCus');
+    }
     
 
 }
