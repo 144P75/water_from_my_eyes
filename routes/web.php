@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
+use App\Http\Controllers\CategoryController;
+use App\Models\Category;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,8 +31,6 @@ Route::middleware([
     })->name('dashboard');
 
 
-
-
     Route::get('/d', [Controller::class, 'd'])->name('d');
 
 
@@ -39,6 +39,12 @@ Route::middleware([
 
     Route::get('/history', [Controller::class, 'history'])->name('history');
     Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
+    Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
+     Route::get('/first_inventory', [CategoryController::class, 'inventoryFirst'])->name('first_inventory');
+//     Route::get('/first_inventory', function () {
+//     $categories = Category::all();
+//     return view('first_inventory', compact('categories'));
+// });
     Route::get('/sales', [Controller::class, 'sales'])->name('sales');
     Route::get('/customers', [Controller::class, 'customers'])->name('customers');
     Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');

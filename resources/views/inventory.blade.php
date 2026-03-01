@@ -50,12 +50,16 @@
                         <label class="block text-sm font-medium text-gray-700 mb-2">
                             Category
                         </label>
-                        <select name="category"
-                                class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                         <select name="category_id" class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+
                             <option value="">Select Category</option>
-                            <option>Beverage</option>
-                            <option>Snack</option>
-                            <option>Dairy</option>
+
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}">
+                                    {{ $category->category_name }}
+                                </option>
+                            @endforeach
+
                         </select>
                     </div>
 
