@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('suppliers', function (Blueprint $table) {
+        Schema::create('supplier', function (Blueprint $table) {
             $table->id('supplier_id');
             $table->string('s_name', 100);
             $table->string('s_phone', 20)->nullable();
             $table->text('s_address')->nullable();
             $table->string('s_email', 100)->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('supplier');
     }
 };
