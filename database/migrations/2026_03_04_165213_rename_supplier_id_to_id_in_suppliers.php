@@ -11,7 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::table('supplier', function (Blueprint $table) {
+            $table->renameColumn('supplier_id', 'id');
+        });
     }
 
     /**
@@ -19,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::table('supplier', function (Blueprint $table) {
+            $table->renameColumn('id', 'supplier_id');
+        });
     }
 };

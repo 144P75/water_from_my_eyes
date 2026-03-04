@@ -102,6 +102,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 Stock in
             </a>
 
+            <a href="{{ route('user_acc') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('user_acc') }}">
+                <span class="material-icons">supervisor_account</span>
+            User
+            </a>
+
         </nav>
 
         {{-- Support --}}
@@ -151,8 +156,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
 
                 <div class="text-right hidden sm:block">
-                    <p class="text-sm font-bold">Name</p>
-                    <p class="text-xs text-slate-400">Role</p>
+                    <p class="text-sm font-bold">{{ Auth::user()->name }}</p>
+                    <p class="text-xs text-slate-400">{{ Auth::user()->role }}</p>
                 </div>
 
 
