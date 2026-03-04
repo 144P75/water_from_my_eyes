@@ -12,9 +12,113 @@
 
 @section('title', 'Suppliers')
 @section('content')
-<h1>Suppliers Page</h1>
+<div class="p-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-semibold">Stock In</h1>
+
+        <div class="flex gap-3">
+            <button class="px-4 py-2 bg-gray-200 rounded-lg text-sm">
+                Filter
+            </button>
+
+            <button class="px-4 py-2 bg-gray-200 rounded-lg text-sm">
+                Export
+            </button>
+
+                <a href="{{ route('addbill') }}"
+            class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm">
+                + Add Bill
+                </a>
+            
+               <button onclick="openSupplierModal()" 
+                class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+                        + Suppliers
+                    </button>
+        </div>
+    </div>
 
 
+    <!-- Table -->
+    <div class="bg-white rounded-xl shadow border">
+
+        <table class="w-full text-sm text-left">
+
+            <!-- Table Head -->
+            <thead class="border-b bg-gray-50 text-gray-600">
+                <tr>
+                    <th class="p-4">Supplier Name</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4">Invoice Total</th>
+                    <th class="p-4">Last Activity</th>
+                    <th class="p-4">Action</th>
+                </tr>
+            </thead>
+
+            <!-- Empty Body -->
+            <tbody>
+
+                <!-- Empty Row Example -->
+                <tr class="border-b">
+                    <td class="p-4 text-gray-400">-</td>
+                    <td class="p-4 text-gray-400">-</td>
+                    <td class="p-4 text-gray-400">-</td>
+                    <td class="p-4 text-gray-400">-</td>
+                    <td class="p-4 text-gray-400">-</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Modal Popup -->
+<div id="supplierModal"
+class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+
+<div class="bg-white w-[500px] rounded-xl p-6">
+
+<h2 class="text-lg font-semibold mb-4">
+SUPPLIER INFORMATION
+</h2>
+
+<div class="mb-4">
+<label class="block text-sm text-gray-700 mb-1">
+Supplier Name
+</label>
+
+<input type="text"
+placeholder="e.g. Jane"
+class="w-full border rounded-lg p-2">
+</div>
+<input class="w-full border p-2 rounded mb-3" placeholder="Email">
+<input class="w-full border p-2 rounded mb-3" placeholder="Phone">
+<input class="w-full border p-2 rounded mb-3" placeholder="Address">
+
+<button onclick="closeSupplierModal()"
+class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+Done
+</button>
+
+</div>
+</div>
+
+
+<script>
+
+function openSupplierModal(){
+document.getElementById("supplierModal").classList.remove("hidden")
+}
+
+function closeSupplierModal(){
+document.getElementById("supplierModal").classList.add("hidden")
+}
+
+</script>
 @endsection
 </body>
 </html>

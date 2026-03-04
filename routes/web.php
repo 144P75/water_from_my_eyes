@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\addsup;
+use App\Http\Controllers\addbill;
 use App\Models\Category;
-
+use App\Models\History;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -49,6 +51,8 @@ Route::middleware([
     Route::get('/customers', [Controller::class, 'customers'])->name('customers');
     Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
     Route::get('/history2', [history2::class, 'his2'])->name('history2');
+    Route::get('/stockaddsup', [addsup::class, 'supadd'])->name('supadd');
+    Route::get('/stockaddbill', [addbill::class, 'addbill'])->name('addbill');
     Route::get('/customers/addcus', [Controller::class, 'addcus'])->name('addcus');
 });
 
@@ -62,3 +66,6 @@ Route::get('/customers', [Controller::class, 'customers'])->name('customers');
 Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
 Route::get('/history2', [history2::class, 'his2'])->name('history2');
 */
+Route::get('/stock/add-bill', function () {
+    return view('stock_add_bill');
+})->name('addbill');
