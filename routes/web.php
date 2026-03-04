@@ -40,7 +40,7 @@ Route::middleware([
     Route::get('/history', [Controller::class, 'history'])->name('history');
     Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
     Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
-     Route::get('/first_inventory', [CategoryController::class, 'inventoryFirst'])->name('first_inventory');
+    //  Route::get('/first_inventory', [CategoryController::class, 'inventoryFirst'])->name('first_inventory');
 //     Route::get('/first_inventory', function () {
 //     $categories = Category::all();
 //     return view('first_inventory', compact('categories'));
