@@ -1,11 +1,22 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
+    <title>Inventory</title>
+</head>
+<body>
+    
 @extends('layouts.stock_layout')
 
 @section('title', 'Inventory')
 
 @section('content')
 
-<div class="min-h-screen bg-gray-50 p-8">
+{{-- <div class="min-h-screen bg-gray-50 p-8"> --}}
 <div class="max-w-5xl mx-auto">
 
 @if($mode == 'list')
@@ -45,13 +56,13 @@
 
         </form>
     </div>
+    </div>
 
 @else
 
     
     <!-- ADD PRODUCT PAGE -->
 
-   <div class="min-h-screen bg-gray-50 p-8">
      <div class="max-w-4xl mx-auto"> 
         <!-- Header --> 
         <div class="mb-8"> 
@@ -110,6 +121,8 @@
                                         </form>
                                     </div>
                                 </div>
-                            </div>
+             {{-- </div> --}}
 @endif
 @endsection
+</body>
+</html>
