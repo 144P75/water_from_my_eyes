@@ -11,7 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::table('purchase_orders', function (Blueprint $table) {
+            $table->decimal('po_total_cost', 10, 2)->default(0)->after('po_date');
+        });
     }
 
     /**
@@ -19,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::table('purchase_orders', function (Blueprint $table) {
+        $table->dropColumn('po_total_cost');
+    });
     }
 };
