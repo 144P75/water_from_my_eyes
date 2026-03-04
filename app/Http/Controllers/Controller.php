@@ -40,7 +40,10 @@ class Controller extends BaseController
     public function addcus() {
         return view('addCus');
     }
-    
+
+    public function user_acc() {
+        return view('user_acc');
+    }
 
 }
 
