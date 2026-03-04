@@ -5,19 +5,13 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 
-
 class CategoryController extends Controller
 {
-    public function inventoryDrop()
-    {
-        $categories = Category::all();
-        return view('inventory', compact('categories'));
-    }
+   public function inventoryDrop(Request $request)
+{
+    $categories = Category::all();
+    $mode = $request->mode ?? 'list';
 
-    public function inventoryFirst()
-    {
-        $categories = Category::all();
-        return view('first_inventory', compact('categories'));
-    }
-
+    return view('inventory', compact('categories', 'mode'));
+}
 }

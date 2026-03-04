@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 Dashboard
             </a>
 
-            <a href="{{ route('first_inventory') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('inventory') }}">
+            <a href="{{ route('inventory') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('inventory') }}">
                 <span class="material-icons">inventory_2</span>
                 Inventory
             </a>
