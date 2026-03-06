@@ -11,34 +11,33 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-
-        $query = Product::query();
         $mode = $request->mode ?? 'list';
-        
 
         $categories = Category::orderBy('category_name', 'asc')->get();
 
-        $products = Product::with('category')
-            ->when($request->category_id, function ($query) use ($request) {
-                $query->where('category_id', $request->category_id);
-            })
-            ->get();
+        $query = Product::with('category');
 
-        $totalItems = Stock::sum('quantity_remaining');
+        // filter category
+        if ($request->category_id) {
+            $query->where('category_id', $request->category_id);
+        }
 
-        $lowStock = Stock::where('quantity_remaining','<',50)
-                    ->where('quantity_remaining','>',0)
-                    ->count();
-
-        $outOfStock = Stock::where('quantity_remaining',0)->count();
-
-        $expiringSoon = Stock::whereDate('exp_date','<=',now()->addDays(7))->count();
-
-        
+        // search
         if ($request->search) {
             $query->where('p_name', 'like', '%' . $request->search . '%');
         }
+
         $products = $query->get();
+
+        $totalItems = Stock::sum('quantity_remaining');
+
+        $lowStock = Stock::where('quantity_remaining', '<', 50)
+            ->where('quantity_remaining', '>', 0)
+            ->count();
+
+        $outOfStock = Stock::where('quantity_remaining', 0)->count();
+
+        $expiringSoon = Stock::whereDate('exp_date', '<=', now()->addDays(7))->count();
 
         return view('inventory', compact(
             'products',
@@ -49,8 +48,5 @@ class InventoryController extends Controller
             'outOfStock',
             'expiringSoon'
         ));
-
-        
     }
-
 }
