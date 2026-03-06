@@ -3,14 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\SalesController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SupplierController;
 use App\Models\Category;
-
+use App\Models\History;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -42,7 +44,9 @@ Route::middleware([
 
     /* ----------------------------------History-------------------------------------------- */
     Route::get('/history', [Controller::class, 'history'])->name('history');
-    Route::get('/history2', [history2::class, 'his2'])->name('history2');
+    Route::get('/history', [HistoryController::class, 'index'])->name('history');
+    Route::get('/history2', [HistoryController::class, 'his2'])->name('history2');
+    Route::get('/history', [HistoryController::class, 'index'])->name('history');
 
 
     /* ----------------------------------Inventory-------------------------------------------- */
@@ -64,8 +68,11 @@ Route::middleware([
     Route::post('/customers/addcus',[CustomerController::class,'addcus'])->name('customers.addcus');
 
     /* ----------------------------------Supplier-------------------------------------------- */
-    Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
-
+    Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers');
+    Route::post('/supplier/store', [SupplierController::class, 'store'])->name('supplier.store');
+    Route::get('/stockaddsup', [SupplierController::class, 'supadd'])->name('supadd');
+    Route::get('/stockaddbill', [SupplierController::class, 'addbill'])->name('addbill');
+   
 
     /* ----------------------------------User_Settings-------------------------------------------- */
     Route::get('/user_acc', [UserController::class, 'user_acc'])->name('user_acc');
