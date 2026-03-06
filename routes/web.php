@@ -5,10 +5,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\SupplierController;
-use App\Http\Controllers\addsup;
-use App\Http\Controllers\addbill;
-use App\Http\Controllers\Supplier;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\SalesController;
+use App\Http\Controllers\UserController;
 use App\Models\Category;
 use App\Models\History;
 /*
@@ -48,19 +49,22 @@ Route::middleware([
 
 
     /* ----------------------------------Inventory-------------------------------------------- */
-    Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
-    Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
+    // Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
+    // Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
 
 
     /* ----------------------------------Sales-------------------------------------------- */
-    Route::get('/sales', [Controller::class, 'sales'])->name('sales');
+    // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
+    Route::get('/sales', [SalesController::class, 'index'])->name('sales');
 
 
     /* ----------------------------------Customer-------------------------------------------- */
-    Route::get('/customers', [Controller::class, 'customers'])->name('customers');
-    Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
-    // Route::get('/history2', [history2::class, 'his2'])->name('history2');
-    Route::get('/customers/addcus', [Controller::class, 'addcus'])->name('addcus');
+    Route::get('/customers', [CustomerController::class,'index'])->name('customers');
+    Route::get('/customer_detail/{id}', [CustomerController::class, 'customer_detail'])->name('customer_detail');
+    Route::put('/customers/{id}/update', [CustomerController::class, 'update'])->name('customers.update');
+    // Route::get('/customer_detail', [CustomerController::class, 'customer_detail'])->name('customer_detail');
+    Route::post('/customers/addcus',[CustomerController::class,'addcus'])->name('customers.addcus');
 
     /* ----------------------------------Supplier-------------------------------------------- */
     Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers');
@@ -70,17 +74,14 @@ Route::middleware([
    
 
     /* ----------------------------------User_Settings-------------------------------------------- */
-    Route::get('/user_acc', [Controller::class, 'user_acc'])->name('user_acc');
-    Route::get('/stock/add-bill', function () {
-        return view('stock_add_bill');
-    })->name('addbill');
+    Route::get('/user_acc', [UserController::class, 'user_acc'])->name('user_acc');
+    Route::get('/users', [UserController::class, 'AllUser'])->name('users.AllUser');
+    Route::get('/user/create', [UserController::class, 'create'])->name('user.create');
+    Route::get('/user/edit/{id}', [UserController::class, 'edit'])->name('user.edit');
+    Route::post('/user/store', [UserController::class, 'store'])->name('user.store');
+    Route::get('/user/edit/{id}', [UserController::class, 'edit'])->name('user.edit');
+    Route::post('/user/update/{id}', [UserController::class, 'update'])->name('user.update');
+
+    /* ---------------------------------- Add Product -------------------------------------------- */
+    Route::post('/products/store', [ProductController::class, 'store'])->name('products.store');
 });
-
-
-// Route::get('/history', [Controller::class, 'history'])->name('history');
-// Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
-// Route::get('/sales', [Controller::class, 'sales'])->name('sales');
-// Route::get('/customers', [Controller::class, 'customers'])->name('customers');
-// Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
-// Route::get('/history2', [history2::class, 'his2'])->name('history2');
-// */
