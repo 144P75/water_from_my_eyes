@@ -3,9 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\addsup;
 use App\Http\Controllers\addbill;
+use App\Http\Controllers\Supplier;
 use App\Models\Category;
 use App\Models\History;
 /*
@@ -39,7 +42,9 @@ Route::middleware([
 
     /* ----------------------------------History-------------------------------------------- */
     Route::get('/history', [Controller::class, 'history'])->name('history');
-    Route::get('/history2', [history2::class, 'his2'])->name('history2');
+    Route::get('/history', [HistoryController::class, 'index'])->name('history');
+    Route::get('/history2', [HistoryController::class, 'his2'])->name('history2');
+    Route::get('/history', [HistoryController::class, 'index'])->name('history');
 
 
     /* ----------------------------------Inventory-------------------------------------------- */
@@ -55,20 +60,20 @@ Route::middleware([
     Route::get('/customers', [Controller::class, 'customers'])->name('customers');
     Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
     // Route::get('/history2', [history2::class, 'his2'])->name('history2');
-    Route::get('/stockaddsup', [addsup::class, 'supadd'])->name('supadd');
-    Route::get('/stockaddbill', [addbill::class, 'addbill'])->name('addbill');
     Route::get('/customers/addcus', [Controller::class, 'addcus'])->name('addcus');
 
     /* ----------------------------------Supplier-------------------------------------------- */
-    Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
-
+    Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers');
+    Route::post('/supplier/store', [SupplierController::class, 'store'])->name('supplier.store');
+    Route::get('/stockaddsup', [SupplierController::class, 'supadd'])->name('supadd');
+    Route::get('/stockaddbill', [SupplierController::class, 'addbill'])->name('addbill');
+   
 
     /* ----------------------------------User_Settings-------------------------------------------- */
     Route::get('/user_acc', [Controller::class, 'user_acc'])->name('user_acc');
     Route::get('/stock/add-bill', function () {
-    return view('stock_add_bill');
-})->name('addbill');
-
+        return view('stock_add_bill');
+    })->name('addbill');
 });
 
 

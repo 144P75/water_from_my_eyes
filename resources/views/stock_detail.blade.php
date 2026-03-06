@@ -12,48 +12,6 @@
 
 @section('title', 'Suppliers')
 @section('content')
-<!-- @php
-
-$bill = [
-    'supplier' => 'Global Beverages Co., Ltd.',
-    'invoice' => '#INV-2026-0042',
-    'date' => '14 Feb 2026',
-    'status' => 'PAID',
-    'payment' => 'Bank Transfer'
-];
-
-$products = [
-    [
-        'name' => 'น้ำแร่ธรรมชาติ 600ml (แพ็ค 12)',
-        'qty' => 50,
-        'price' => 120,
-        'total' => 6000
-    ],
-    [
-        'name' => 'ชาเขียวสูตรต้นตำรับ 500ml',
-        'qty' => 100,
-        'price' => 18.50,
-        'total' => 1850
-    ],
-    [
-        'name' => 'เมล็ดกาแฟอาราบิก้า 500g',
-        'qty' => 20,
-        'price' => 245,
-        'total' => 4900
-    ],
-    [
-        'name' => 'กระดาษชำระแบบม้วน (แพ็ค 6)',
-        'qty' => 30,
-        'price' => 105,
-        'total' => 3150
-    ]
-];
-
-$total = array_sum(array_column($products,'total'));
-
-@endphp -->
-
-
 <div class="p-6">
 
     <!-- Header -->
@@ -85,31 +43,31 @@ $total = array_sum(array_column($products,'total'));
 
             <div>
                 <p class="text-gray-400">SUPPLIER NAME</p>
-                <p class="font-medium">{{ $bill['supplier'] }}</p>
+                <!-- <p class="font-medium">{{ $bill['supplier'] }}</p> -->
             </div>
 
             <div>
                 <p class="text-gray-400">INVOICE NUMBER</p>
-                <p class="font-medium">{{ $bill['invoice'] }}</p>
+                <!-- <p class="font-medium">{{ $bill['invoice'] }}</p> -->
             </div>
 
             <div>
                 <p class="text-gray-400">DATE</p>
-                <p class="font-medium">{{ $bill['date'] }}</p>
+                <!-- <p class="font-medium">{{ $bill['date'] }}</p> -->
             </div>
 
             <div>
                 <p class="text-gray-400">STATUS</p>
 
                 <span class="px-3 py-1 text-xs bg-green-100 text-green-600 rounded-full">
-                    {{ $bill['status'] }}
+                    <!-- {{ $bill['status'] }} -->
                 </span>
 
             </div>
 
             <div>
                 <p class="text-gray-400">PAYMENT METHOD</p>
-                <p class="font-medium">{{ $bill['payment'] }}</p>
+                <!-- <p class="font-medium">{{ $bill['payment'] }}</p> -->
             </div>
 
         </div>

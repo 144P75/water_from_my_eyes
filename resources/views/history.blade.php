@@ -95,12 +95,45 @@
             </thead>
 
             <tbody>
-                <tr>
-                    <td colspan="7" class="px-6 py-16 text-center text-gray-400">
-                        No data available
-                    </td>
-                </tr>
-            </tbody>
+
+@forelse($orders as $order)
+<tr class="border-b">
+
+<td class="px-6 py-4">{{ $order->id }}</td>
+
+<td class="px-6 py-4">{{ $order->o_date }}</td>
+
+<td class="px-6 py-4">{{ $order->c_name ?? '-' }}</td>
+
+<td class="px-6 py-4">{{ $order->user_id }}</td>
+
+<td class="px-6 py-4 font-semibold">
+${{ number_format($order->total_amount,2) }}
+</td>
+
+<td class="px-6 py-4">
+{{ $order->method ?? 'N/A' }}
+</td>
+
+<td class="px-6 py-4">
+<button class="text-blue-500 hover:underline">
+View
+</button>
+</td>
+
+</tr>
+
+@empty
+
+<tr>
+<td colspan="7" class="px-6 py-16 text-center text-gray-400">
+No data available
+</td>
+</tr>
+
+@endforelse
+
+</tbody>
 
         </table>
 
