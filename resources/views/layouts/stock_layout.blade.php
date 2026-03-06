@@ -12,8 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
 
-
-
     <style>
         body { font-family: 'Manrope', sans-serif; }
     </style>
@@ -60,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="p-6 flex items-center gap-3">
 
-            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+            <div class="w-10 h-10bg-primary rounded-lg flex items-center justify-center"> 
 
             </div>
             <h1 class=" font-extrabold text-xl">

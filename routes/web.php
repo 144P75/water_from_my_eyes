@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\SalesController;
@@ -56,8 +57,11 @@ Route::middleware([
 
 
     /* ----------------------------------Customer-------------------------------------------- */
-    Route::get('/customers', [Controller::class, 'customers'])->name('customers');
-    Route::get('/customers/addcus', [Controller::class, 'addcus'])->name('addcus');
+    Route::get('/customers', [CustomerController::class,'index'])->name('customers');
+    Route::get('/customer_detail/{id}', [CustomerController::class, 'customer_detail'])->name('customer_detail');
+    Route::put('/customers/{id}/update', [CustomerController::class, 'update'])->name('customers.update');
+    // Route::get('/customer_detail', [CustomerController::class, 'customer_detail'])->name('customer_detail');
+    Route::post('/customers/addcus',[CustomerController::class,'addcus'])->name('customers.addcus');
 
     /* ----------------------------------Supplier-------------------------------------------- */
     Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
