@@ -101,6 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <span class="material-icons">supervisor_account</span>
                 Stock in
             </a>
+            
 
             <a href="{{ route('user_acc') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('user_acc') }}">
                 <span class="material-icons">supervisor_account</span>

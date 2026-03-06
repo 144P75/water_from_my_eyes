@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\history2;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\SalesController;
 use App\Models\Category;
 
 /*
@@ -41,12 +44,14 @@ Route::middleware([
 
 
     /* ----------------------------------Inventory-------------------------------------------- */
-    Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
-    Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
+    // Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
+    // Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
 
 
     /* ----------------------------------Sales-------------------------------------------- */
-    Route::get('/sales', [Controller::class, 'sales'])->name('sales');
+    // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
+    Route::get('/sales', [SalesController::class, 'index'])->name('sales');
 
 
     /* ----------------------------------Customer-------------------------------------------- */
@@ -59,7 +64,8 @@ Route::middleware([
 
     /* ----------------------------------User_Settings-------------------------------------------- */
     Route::get('/user_acc', [Controller::class, 'user_acc'])->name('user_acc');
-
+    
+    /* ---------------------------------- Add Product -------------------------------------------- */
+    Route::post('/products/store', [ProductController::class, 'store'])->name('products.store');
 });
-
 
