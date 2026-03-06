@@ -10,7 +10,7 @@
 </head>
 
 <body>
- 
+
     @extends('layouts.stock_layout')
 
     @section('title', 'Inventory')
@@ -27,9 +27,15 @@
                     <form method="GET" action="{{ route('inventory') }}" class="flex items-center gap-6">
 
                         <div class="flex-1">
+                            <input type="text" name="search" value="{{ request('search') }}"
+                                placeholder="Search name product" class="w-full px-4 py-3 rounded-xl border">
+                        </div>
+
+
+                        {{-- <div class="flex-1">
                             <input type="text" name="search" placeholder="Search"
                                 class="w-full px-4 py-3 rounded-xl border">
-                        </div>
+                        </div> --}}
 
                         {{-- ALL Product --}}
                         <select name="category_id" onchange="this.form.submit()" class="px-4 py-3 rounded-xl border">
@@ -58,7 +64,7 @@
                         </a>
 
                     </form>
-                </div> 
+                </div>
 
                 <div class="grid grid-cols-4 gap-6 mb-6">
 
