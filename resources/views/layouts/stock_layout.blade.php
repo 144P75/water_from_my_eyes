@@ -101,6 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <span class="material-icons">supervisor_account</span>
                 Stock in
             </a>
+            
 
         </nav>
 
