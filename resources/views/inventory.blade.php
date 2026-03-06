@@ -59,6 +59,30 @@
 
                     </form>
                 </div>
+
+                <div class="grid grid-cols-4 gap-6 mb-6">
+
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <p>Total Items</p>
+                        <h2>{{ $totalItems }}</h2>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <p>Low Stock</p>
+                        <h2>{{ $lowStock }}</h2>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <p>Expiring Soon</p>
+                        <h2>{{ $expiringSoon }}</h2>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <p>Out of stock</p>
+                        <h2>{{ $outOfStock }}</h2>
+                    </div>
+
+                </div>
                 <h2 class="text-xl font-semibold text-gray-800 mb-4">Product List</h2>
 
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
