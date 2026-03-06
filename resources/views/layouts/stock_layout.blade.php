@@ -12,8 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
 
-
-
     <style>
         body { font-family: 'Manrope', sans-serif; }
     </style>

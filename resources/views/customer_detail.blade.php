@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4482FF",
+                        "primary-light": "#EEF4FF",
+                        "background-page": "#F7F9FC",
+                        "text-main": "#1A1D1F",
+                        "text-muted": "#6F767E",
+                        "border-base": "#EFEFEF",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };</script>
+<style>
+        body {
+            font-family: "Public Sans", sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-page text-text-main font-sans min-h-screen">
+@extends('layouts.stock_layout')
+@section('title', 'Customers')
+@section('content')
+<div class="h-screen overflow-hidden">
+
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto w-full ">
+<!-- Header -->
+<!-- Page Content -->
+<div class="p-8 max-w-6xl mx-auto w-full space-y-8">
+<!-- Customer Profile Card -->
+<section class="bg-white rounded-[2rem] shadow-sm border border-border-base overflow-hidden">
+<div class="flex flex-col md:flex-row"><div class="w-full p-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12">
+<div class="md:col-span-3 pb-6 border-b border-border-base flex items-center justify-between">
+<div>
+<h3 class="text-2xl font-bold text-text-main">Jane Cooper</h3>
+</div>
+<button class="flex items-center gap-2 bg-white border border-primary text-primary hover:bg-primary hover:text-white px-6 py-2.5 rounded-xl transition-all duration-200 font-semibold text-sm shadow-sm">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+                Edit Details
+            </button>
+</div>
+<div>
+<p class="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">Customer ID</p>
+<p class="text-lg font-semibold text-text-main">#00160</p>
+</div>
+
+<div>
+<p class="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">Phone Number</p>
+<p class="text-lg font-semibold text-text-main">(225) 555-0118</p>
+</div>
+<div>
+<p class="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">Email Address</p>
+<p class="text-lg font-semibold text-text-main">jane.cooper@example.com</p>
+</div>
+<div class="md:col-span-2">
+<p class="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">Address</p>
+<p class="text-lg font-semibold text-text-main">123 Maple Street, Springfield, IL 62704, United States</p>
+</div>
+</div>
+</div></div>
+</section>
+<!-- History Table -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-text-main">Credit Usage History</h2>
+
+</div>
+<div class="bg-white rounded-[2rem] shadow-sm border border-border-base overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-border-base">
+<th class="p-6 text-xs font-medium text-text-muted uppercase">Date</th>
+<th class="p-6 text-xs font-medium text-text-muted uppercase">Invoice No.</th>
+<th class="p-6 text-xs font-medium text-text-muted uppercase">Amount</th>
+<th class="p-6 text-xs font-medium text-text-muted uppercase">Due Date</th>
+<th class="p-6 text-xs font-medium text-text-muted uppercase">Status</th>
+<th class="p-6 text-xs font-medium text-text-muted uppercase text-right pr-12">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-base">
+<tr class="group hover:bg-background-page transition-colors">
+<td class="p-6 font-medium text-text-main">Oct 12, 2023</td>
+<td class="p-6 text-text-muted font-mono text-sm">INV-00124</td>
+<td class="p-6 text-text-main font-bold">$450.00</td>
+<td class="p-6 text-text-muted">Oct 26, 2023</td>
+<td class="p-6">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">Paid</span>
+</td>
+<td class="p-6 text-right pr-12">
+<div class="flex items-center justify-end gap-3 opacity-40 group-hover:opacity-100 transition-opacity">
+<button class="text-text-muted hover:text-primary"><span class="material-symbols-outlined">visibility</span></button>
+</div>
+</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Action Footer -->
+<div class="mt-8 flex justify-end">
+<button class="text-[#4482FF] hover:underline font-medium text-sm">Back</button>
+</div>
+</div>
+</main>
+</div>
+@endsection
+</body></html>

@@ -44,6 +44,9 @@ class Controller extends BaseController
     public function user_acc() {
         return view('user_acc');
     }
+    public function customer_detail() {
+        return view('customer_detail');
+    }
 
 }
 

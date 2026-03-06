@@ -56,7 +56,7 @@ Route::middleware([
 
     /* ----------------------------------Customer-------------------------------------------- */
     Route::get('/customers', [Controller::class, 'customers'])->name('customers');
-    Route::get('/customers/addcus', [Controller::class, 'addcus'])->name('addcus');
+    Route::get('/customer_detail', [Controller::class, 'customer_detail'])->name('customer_detail');
 
     /* ----------------------------------Supplier-------------------------------------------- */
     Route::get('/suppliers', [Controller::class, 'suppliers'])->name('suppliers');
