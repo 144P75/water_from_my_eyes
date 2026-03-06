@@ -30,23 +30,16 @@ class Controller extends BaseController
         return view('sale');
     }
 
-    public function customers() {
-        return view('customer');
-    }
+    
 
     public function suppliers() {
         return view('suppliers');
-    }
-    public function addcus() {
-        return view('addCus');
     }
 
     public function user_acc() {
         return view('user_acc');
     }
-    public function customer_detail() {
-        return view('customer_detail');
-    }
+    
 
 }
 
