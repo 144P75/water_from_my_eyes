@@ -58,11 +58,11 @@
 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 dark:text-gray-500">
 <span class="material-icons-outlined text-lg">search</span>
 </span>
-<input class="w-full sm:w-64 py-2 pl-9 pr-3 rounded-lg bg-gray-50 dark:bg-gray-800 border-none focus:ring-2 focus:ring-primary/20 text-sm text-gray-600 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500" placeholder="Search" type="text"/>
+<input class="w-full sm:w-64 py-2 pl-9 pr-3 rounded-lg bg-gray-50  border-none focus:ring-2 focus:ring-primary/20 text-sm text-gray-600 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500" placeholder="Search" type="text"/>
 </div>
 </div>
 <div class="relative w-full sm:w-auto">
-<select class="appearance-none w-full sm:w-48 py-2.5 pl-4 pr-10 rounded-lg bg-white dark:bg-card-dark border border-transparent focus:border-primary focus:ring-1 focus:ring-primary text-sm font-medium text-gray-700 dark:text-gray-200 shadow-sm cursor-pointer">
+<select class="appearance-none w-full sm:w-48 py-2.5 pl-4 pr-10 rounded-lg bg-white  border border-transparent focus:border-primary focus:ring-1 focus:ring-primary text-sm font-medium text-gray-700 dark:text-gray-200 shadow-sm cursor-pointer">
 <option>All Customers</option>
 <option>Active Customers</option>
 <option>Pending Approval</option>
