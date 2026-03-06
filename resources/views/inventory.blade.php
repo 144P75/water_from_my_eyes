@@ -10,7 +10,7 @@
 </head>
 
 <body>
-
+ 
     @extends('layouts.stock_layout')
 
     @section('title', 'Inventory')
@@ -58,7 +58,7 @@
                         </a>
 
                     </form>
-                </div>
+                </div> 
 
                 <div class="grid grid-cols-4 gap-6 mb-6">
 
@@ -96,7 +96,7 @@
                                 <th class="px-6 py-4 text-left">In Stock</th>
                                 <th class="px-6 py-4 text-left">Category</th>
                                 <th class="px-6 py-4 text-left">Status</th>
-                                <th class="px-6 py-4 text-left">Unit Price</th>
+                                <th class="px-6 py-4 text-left">Price</th>
                             </tr>
                         </thead>
 
