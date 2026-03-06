@@ -11,7 +11,10 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
+
+        $query = Product::query();
         $mode = $request->mode ?? 'list';
+        
 
         $categories = Category::orderBy('category_name', 'asc')->get();
 
@@ -31,6 +34,12 @@ class InventoryController extends Controller
 
         $expiringSoon = Stock::whereDate('exp_date','<=',now()->addDays(7))->count();
 
+        
+        if ($request->search) {
+            $query->where('p_name', 'like', '%' . $request->search . '%');
+        }
+        $products = $query->get();
+
         return view('inventory', compact(
             'products',
             'categories',
@@ -40,5 +49,8 @@ class InventoryController extends Controller
             'outOfStock',
             'expiringSoon'
         ));
+
+        
     }
+
 }
