@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\SalesController;
+use App\Http\Controllers\UserController;
 use App\Models\Category;
 
 /*
@@ -63,9 +64,14 @@ Route::middleware([
 
 
     /* ----------------------------------User_Settings-------------------------------------------- */
-    Route::get('/user_acc', [Controller::class, 'user_acc'])->name('user_acc');
-    
+    Route::get('/user_acc', [UserController::class, 'user_acc'])->name('user_acc');
+    Route::get('/users', [UserController::class, 'AllUser'])->name('users.AllUser');
+    Route::get('/user/create', [UserController::class, 'create'])->name('user.create');
+    Route::get('/user/edit/{id}', [UserController::class, 'edit'])->name('user.edit');
+    Route::post('/user/store', [UserController::class, 'store'])->name('user.store');
+    Route::get('/user/edit/{id}', [UserController::class, 'edit'])->name('user.edit');
+    Route::post('/user/update/{id}', [UserController::class, 'update'])->name('user.update');
+
     /* ---------------------------------- Add Product -------------------------------------------- */
     Route::post('/products/store', [ProductController::class, 'store'])->name('products.store');
 });
-
