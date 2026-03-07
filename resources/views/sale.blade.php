@@ -139,8 +139,9 @@
                                                 </button>
                                                 <br>
                                                 <br>
-                                                <button
-                                                    class="bg-blue-600 text-white px-4 py-1 rounded-lg hover:bg-blue-700 transition">
+                                                <button class="add-btn" data-id="{{ $product->id }}"
+                                                    data-name="{{ $product->p_name }}"
+                                                    data-price="{{ $product->p_price }}" onclick="addToCart(this)">
                                                     ADD
                                                 </button>
 
@@ -180,6 +181,8 @@
 
                         <input type="hidden" name="customer_id" id="customer_id">
 
+                        <div id="cart-items"></div>
+
                         <div class="flex justify-between items-center mb-3">
                             Payment Method :<select name="payment_method" id="payment_method"
                                 class="form-select w-40 rounded-lg">
@@ -191,11 +194,22 @@
                             </select>
                         </div>
 
+                        <div class="flex items-center justify-between mb-3">
+                            <label>Receive :</label>
+                            <input type="number" id="receive" class="form-control w-40 text-end" placeholder="0.00">
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label>Change :</label>
+                            <input type="text" id="change" class="form-control w-40 text-end bg-gray-200"
+                                value="0.00" readonly>
+                        </div>
+
                         <br>
 
                         <div class="flex justify-between font-bold text-lg">
                             <span>Total</span>
-                            <span class="text-blue-600">$0.00</span>
+                            <span id="total" class="text-blue-600">฿0.00</span>
                         </div>
 
                         <button
@@ -210,7 +224,7 @@
                                 Print Receipt
                             </button>
 
-                            <button type="button"
+                            <button onclick="clearCart()" type="button"
                                 class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-3 rounded-2xl shadow-md transition duration-200">
                                 Cancel
                             </button>
@@ -276,6 +290,120 @@
         }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let cart = [];
+
+        function addToCart(button) {
+
+            let id = button.dataset.id;
+            let name = button.dataset.name;
+            let price = parseFloat(button.dataset.price);
+
+            let qtyInput = document.getElementById("qty-" + id);
+            let qty = parseInt(qtyInput.value);
+
+            let existing = cart.find(item => item.id == id);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    qty: qty
+                });
+            }
+
+            renderCart();
+        }
+
+        function renderCart() {
+
+            let cartBox = document.getElementById("cart-items");
+            let total = 0;
+
+            cartBox.innerHTML = "";
+
+            cart.forEach(item => {
+
+                let subtotal = item.price * item.qty;
+                total += subtotal;
+
+                cartBox.innerHTML += `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd; padding:8px 0;">
+
+            <div>
+                <b>${item.name}</b><br>
+                ${item.qty} x ${item.price}
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span>${subtotal.toFixed(2)}</span>
+
+                <button onclick="removeFromCart(${item.id})"
+                    style="background:#CBD5E1 ;color:white;border:none;padding:4px 8px;border-radius:4px;">
+                    X
+                </button>
+            </div>
+
+        </div>
+        `;
+            });
+
+            document.getElementById("total").innerText = "฿" + total.toFixed(2);
+
+        }
+
+        function removeFromCart(id) {
+
+            cart = cart.filter(item => item.id != id);
+
+            renderCart();
+
+        }
+
+
+        function clearCart() {
+
+            cart = [];
+
+            renderCart();
+
+        }
+    </script>
+    <script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const receiveInput = document.getElementById("receive");
+
+    receiveInput.addEventListener("input", function(){
+
+        let receive = parseFloat(this.value) || 0;
+
+        let totalText = document.getElementById("total").innerText;
+
+        // ลบสัญลักษณ์ ฿ ออก
+        totalText = totalText.replace("฿","");
+
+        let total = parseFloat(totalText) || 0;
+
+        let change = receive - total;
+
+        if(change < 0){
+            change = 0;
+        }
+
+        document.getElementById("change").value = change.toFixed(2);
+
+    });
+
+});
+
+</script>
+
 </body>
 
 </html>
