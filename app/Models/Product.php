@@ -19,8 +19,18 @@ class Product extends Model
         'barcode'
     ];
 
-    public function category(){
-        
+    public function category()
+    {
         return $this->belongsTo(Category::class);
+    }
+
+    public function purchaseDetails()
+    {
+        return $this->hasMany(PurchaseDetail::class, 'product_id');
+    }
+
+    public function stocks()
+    {
+        return $this->hasMany(Stock::class, 'product_id');
     }
 }

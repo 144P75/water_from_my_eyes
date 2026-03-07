@@ -9,4 +9,10 @@ class Customer extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    protected $fillable = [
+        'c_name',
+        'c_email',
+        'c_phone',
+        'c_address'
+    ];
 }
