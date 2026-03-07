@@ -55,17 +55,9 @@
             </div>
             <div class="divide-y text-sm">
               <div class="flex justify-between px-5 py-3 text-gray-600">
-                <span>Subtotal</span><span>47,450</span>
+                <span>Subtotal</span><span>37,500</span>
               </div>
-              <div class="flex justify-between px-5 py-3 text-gray-600">
-                <span>Discount</span><span>- 50</span>
-              </div>
-              <div class="flex justify-between px-5 py-3 text-gray-600">
-                <span>VAT (7%)</span><span>3,321</span>
-              </div>
-              <div class="flex justify-between px-5 py-3 font-semibold text-gray-800">
-                <span>Total</span><span>50,771</span>
-              </div>
+          
             </div>
           </div>
 
@@ -75,7 +67,7 @@
         <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
           <div class="flex justify-between items-center px-5 py-3.5 bg-gray-100">
             <span class="text-sm font-semibold text-gray-700">Product Lots (Inventory Batches)</span>
-            <a href="#" class="text-blue-500 text-sm hover:underline">View History</a>
+            
           </div>
 
           <table class="w-full text-sm">
@@ -84,7 +76,6 @@
                 <th class="px-5 py-3 text-left font-medium">Item</th>
                 <th class="px-5 py-3 text-left font-medium">Price / Unit</th>
                 <th class="px-5 py-3 text-left font-medium">Quantity</th>
-                <th class="px-5 py-3 text-left font-medium">Discount</th>
                 <th class="px-5 py-3 text-left font-medium">Total</th>
               </tr>
             </thead>
@@ -93,28 +84,27 @@
                 <td class="px-5 py-3.5 text-gray-700">product B</td>
                 <td class="px-5 py-3.5 text-gray-700">1500</td>
                 <td class="px-5 py-3.5 text-gray-700">5</td>
-                <td class="px-5 py-3.5 text-gray-700">0</td>
                 <td class="px-5 py-3.5 text-gray-700">7500</td>
               </tr>
               <tr class="hover:bg-gray-50">
                 <td class="px-5 py-3.5 text-gray-700">product C</td>
-                <td class="px-5 py-3.5 text-gray-700">3000</td>
+                <td class="px-5 py-3.5 text-gray-700">2000</td>
                 <td class="px-5 py-3.5 text-blue-500">10</td>
-                <td class="px-5 py-3.5 text-gray-700">30</td>
-                <td class="px-5 py-3.5 text-gray-700">29970</td>
+                <td class="px-5 py-3.5 text-gray-700">20000</td>
+                
               </tr>
               <tr class="hover:bg-gray-50">
                 <td class="px-5 py-3.5 text-gray-700">product D</td>
                 <td class="px-5 py-3.5 text-gray-700">2000</td>
                 <td class="px-5 py-3.5 text-gray-700">5</td>
-                <td class="px-5 py-3.5 text-gray-700">20</td>
-                <td class="px-5 py-3.5 text-gray-700">9980</td>
+                <td class="px-5 py-3.5 text-gray-700">10000</td>
+                
               </tr>
             </tbody>
             <tfoot>
               <tr class="bg-gray-50">
                 <td colspan="5" class="px-5 py-3 text-center text-gray-400 text-sm">
-                  Cash: 47450
+                  Cash: 40,000
                 </td>
               </tr>
             </tfoot>
@@ -130,24 +120,17 @@
         </div>
         <div class="divide-y text-sm">
           <div class="flex justify-between px-5 py-3.5 text-gray-600">
-            <span>Subtotal</span><span>47,450</span>
+            <span>Subtotal</span><span>37,500</span>
           </div>
+          <div class="border-t"></div>
+          
           <div class="flex justify-between px-5 py-3.5 text-gray-600">
-            <span>Discount</span><span>- 50</span>
-          </div>
-          <div class="flex justify-between px-5 py-3.5 text-gray-600">
-            <span>VAT (7%)</span><span>3,321</span>
-          </div>
-          <div class="flex justify-between px-5 py-3.5 font-bold text-gray-800">
-            <span>Total</span><span>50,771</span>
-          </div>
-          <div class="flex justify-between px-5 py-3.5 text-gray-600">
-            <span>Received</span><span>51,000</span>
+            <span>Received</span><span>40,000</span>
           </div>
           <div class="flex justify-between px-5 py-3.5 text-gray-700 items-center">
             <span>Change</span>
             <span class="flex items-center gap-1 text-green-600 font-semibold">
-              229 <span class="text-base">💵</span>
+              2,500 <span class="text-base"></span>
             </span>
           </div>
         </div>
