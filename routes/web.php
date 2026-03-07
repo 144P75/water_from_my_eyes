@@ -57,6 +57,7 @@ Route::middleware([
     /* ----------------------------------Sales-------------------------------------------- */
     // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
     Route::get('/sales',[SalesController::class,'index'])->name('sales');
+    // Route::get('/customers/list',[SalesController::class,'customerList']);
 
 
     /* ----------------------------------Customer-------------------------------------------- */
