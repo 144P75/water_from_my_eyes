@@ -69,8 +69,8 @@ document.addEventListener("DOMContentLoaded", function () {
         {{-- Menu --}}
         <nav class="flex-1 px-4 py-4 space-y-1">
 
-            <a href="{{ route('dash') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('dash') }} ">
+            <a href="{{ route('dashboard') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('dashboard') }} ">
                 <span class="material-icons">dashboard</span>
                 Dashboard
             </a>

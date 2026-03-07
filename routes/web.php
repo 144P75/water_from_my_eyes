@@ -34,12 +34,11 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return view('dash');
     })->name('dashboard');
 
     /* ----------------------------------Dashbroad-------------------------------------------- */
-
-    Route::get('/dash', [Controller::class, 'dash'])->name('dash');
+    // Route::get('/dash', [Controller::class, 'dash'])->name('dash');
 
 
     /* ----------------------------------History-------------------------------------------- */
