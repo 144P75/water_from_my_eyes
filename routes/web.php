@@ -34,12 +34,11 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return view('dash');
     })->name('dashboard');
 
     /* ----------------------------------Dashbroad-------------------------------------------- */
-
-    Route::get('/dash', [Controller::class, 'dash'])->name('dash');
+    // Route::get('/dash', [Controller::class, 'dash'])->name('dash');
 
 
     /* ----------------------------------History-------------------------------------------- */
@@ -57,7 +56,8 @@ Route::middleware([
 
     /* ----------------------------------Sales-------------------------------------------- */
     // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
-    Route::get('/sales', [SalesController::class, 'index'])->name('sales');
+    Route::get('/sales',[SalesController::class,'index'])->name('sales');
+    // Route::get('/customers/list',[SalesController::class,'customerList']);
 
 
     /* ----------------------------------Customer-------------------------------------------- */

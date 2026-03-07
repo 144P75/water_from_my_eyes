@@ -14,9 +14,9 @@
 
     @section('title', 'Suppliers')
     @section('content')
-    <div class="p-6">
+    <div class="p-0">
 
-        <h1 class="text-2xl font-semibold mb-6">Add Bill</h1>
+        <h1 class="text-2xl font-semibold mb-4">Add Bill</h1>
 
         <div class="bg-white rounded-xl shadow p-6">
 
