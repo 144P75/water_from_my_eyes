@@ -61,7 +61,7 @@
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 dark:text-gray-500">
                             <span class="material-icons-outlined text-lg">search</span>
                         </span>
-                        <input class="w-full sm:w-64 py-2 pl-9 pr-3 rounded-lg bg-gray-50 border-none focus:ring-2 focus:ring-primary/20 text-sm text-gray-600 dark:text-gray-300 placeholder-gray-400 " placeholder="Search" type="text" />
+                        <input class="w-full sm:w-64 py-2 pl-9 pr-3 rounded-lg bg-gray-50 dark:bg-gray-800 border-none focus:ring-2 focus:ring-primary/20 text-sm text-gray-600 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500" placeholder="Search" type="text" />
                     </div>
                 </div>
                 <button
@@ -75,7 +75,7 @@
         <div class="overflow-x-auto">
             <table class="w-full min-w-[800px] text-left border-collapse">
                 <thead>
-                    <tr class="border-b border-gray-100">
+                    <tr class="border-b border-gray-100 dark:border-gray-700">
                         <!-- <th class="p-4 pl-6 w-10">
                             <input class="rounded border-gray-300 text-primary focus:ring-primary/25 dark:bg-gray-700 dark:border-gray-600 dark:checked:bg-primary" type="checkbox" />
                         </th> -->
@@ -87,9 +87,9 @@
                         <th class="p-4 text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider text-right pr-8">Action</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-50 ">
+                <tbody class="divide-y divide-gray-50 dark:divide-gray-700/50">
                     @foreach($customers as $customer)
-                    <tr class="group hover:bg-gray-50 transition-colors">
+                    <tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
 
                         <td class="p-4 font-medium text-gray-800 dark:text-gray-200">{{ $customer->c_name }}</td>
                         <td class="p-4 text-gray-600 dark:text-gray-400 font-mono text-sm">{{ $customer->id }}</td>
@@ -98,7 +98,7 @@
                         <td class="p-4 text-gray-600 dark:text-gray-400">{{ $customer->c_address }}</td>
                         <td class="p-4 text-right pr-6">
                             <div class="flex items-center justify-end gap-3">
-                                <a href="{{ url('customer_detail/' . $customer->id) }}" class="text-gray-400 hover:text-primary dark:text-gray-500  transition-colors">
+                                <a href="{{ url('customer_detail/' . $customer->id) }}" class="text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors">
                                     <span class="material-icons-outlined text-[20px]">edit_note</span>
                                 </a>
                             </div>

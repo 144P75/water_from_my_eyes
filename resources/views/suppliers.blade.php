@@ -21,9 +21,15 @@
             <h1 class="text-2xl font-semibold">Stock In</h1>
 
             <div class="flex gap-3">
-                
+                <button class="px-4 py-2 bg-gray-200 rounded-lg text-sm">
+                    Filter
+                </button>
 
-                <a href="{{ route('stock_in.create') }}"
+                <button class="px-4 py-2 bg-gray-200 rounded-lg text-sm">
+                    Export
+                </button>
+
+                <a href="{{ route('addbill') }}"
                     class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm">
                     + Add Bill
                 </a>
@@ -45,25 +51,27 @@
                 <thead class="border-b bg-gray-50 text-gray-600">
                     <tr>
                         <th class="p-4">Supplier Name</th>
-                        
-                        <th class="p-4">Total</th>
-                        <th class="p-4">Date</th>
-                        <th class="p-4">Detail</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Invoice Total</th>
+                        <th class="p-4">Last Activity</th>
+                        <th class="p-4">Action</th>
                     </tr>
                 </thead>
 
                 <!-- Empty Body -->
                 <tbody>
 
-                    @forelse($purchaseOrders as $purchaseOrder)
+                    @forelse($suppliers as $sup)
 
                     <tr class="border-b">
 
-                        <td class="p-4">{{ $purchaseOrder->s_name }}</td>
+                        <td class="p-4">{{ $sup->s_name }}</td>
 
-                        <td class="p-4">{{ number_format($purchaseOrder->po_total_cost, 2) }}</td>
+                        <td class="p-4">Active</td>
 
-                        <td class="p-4">{{ $purchaseOrder->po_date }}</td>
+                        <td class="p-4">-</td>
+
+                        <td class="p-4">{{ $sup->created_at }}</td>
 
                         <td class="p-4">
                             <button class="text-blue-500 hover:underline">
@@ -83,7 +91,7 @@
 
                     @endforelse
 
-                </tbody> 
+                </tbody>
 
             </table>
 
@@ -116,7 +124,7 @@
                         class="w-full border rounded-lg p-2">
                 </div>
 
-                <input type="email"
+                <input type="l"
                     name="s_email"
                     required
                     class="w-full border p-2 rounded mb-3"

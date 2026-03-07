@@ -11,7 +11,6 @@ use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\SalesController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SupplierController;
-use App\Http\Controllers\StockController;
 use App\Models\Category;
 use App\Models\History;
 /*
@@ -62,28 +61,18 @@ Route::middleware([
 
 
     /* ----------------------------------Customer-------------------------------------------- */
-    Route::get('/customers', [CustomerController::class, 'index'])->name('customers');
+    Route::get('/customers', [CustomerController::class,'index'])->name('customers');
     Route::get('/customer_detail/{id}', [CustomerController::class, 'customer_detail'])->name('customer_detail');
     Route::put('/customers/{id}/update', [CustomerController::class, 'update'])->name('customers.update');
     // Route::get('/customer_detail', [CustomerController::class, 'customer_detail'])->name('customer_detail');
-    Route::post('/customers/addcus', [CustomerController::class, 'addcus'])->name('customers.addcus');
+    Route::post('/customers/addcus',[CustomerController::class,'addcus'])->name('customers.addcus');
 
     /* ----------------------------------Supplier-------------------------------------------- */
     Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers');
-    Route::post('/suppliers', [SupplierController::class, 'store'])->name('supplier.store');
+    Route::post('/supplier/store', [SupplierController::class, 'store'])->name('supplier.store');
     Route::get('/stockaddsup', [SupplierController::class, 'supadd'])->name('supadd');
     Route::get('/stockaddbill', [SupplierController::class, 'addbill'])->name('addbill');
-
-    /* ----------------------------------Stock-------------------------------------------- */
-    // Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
-    // Route::get('/stock_in/create', [StockController::class, 'create'])->name('stock_in.create');
-    // Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');  
-    // Route::post('/stock_in/add_supplier', [StockController::class, 'Add_Supplier'])->name('stock_in.add_supplier');
-
-    Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
-    Route::get('/stock_in/create', [StockController::class, 'create'])->name('stock_in.create');
-    Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');
-    Route::get('/stock_in/{id}', [StockController::class, 'show'])->name('stock_in.show'); // เพิ่ม
+   
 
     /* ----------------------------------User_Settings-------------------------------------------- */
     Route::get('/user_acc', [UserController::class, 'user_acc'])->name('user_acc');
