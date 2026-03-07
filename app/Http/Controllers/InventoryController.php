@@ -33,13 +33,20 @@ class InventoryController extends Controller
 
         $lowStock = Stock::where('quantity_remaining', '<', 50)
             ->where('quantity_remaining', '>', 0)
+            ->groupBy('product_id')
+            ->select('product_id')
+            ->get()
             ->count();
 
-        $outOfStock = Stock::where('quantity_remaining', 0)->count();
+        $outOfStock = Stock::where('quantity_remaining', 0)
+            ->groupBy('product_id')
+            ->select('product_id')
+            ->get()
+            ->count();
 
-         $expiringSoon = Stock::whereBetween('exp_date', [now(), now()->addDays(7)])
-        ->where('quantity_remaining', '>', 0)
-        ->count();
+        $expiringSoon = Stock::whereBetween('exp_date', [now(), now()->addDays(7)])
+            ->where('quantity_remaining', '>', 0)
+            ->count();
 
         return view('inventory', compact(
             'products',
