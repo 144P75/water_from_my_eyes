@@ -38,12 +38,12 @@
         </div>
 
 
-        {{-- Cards --}}
-        <div class="grid grid-cols-4 gap-5 mb-8">
-            <div class="bg-white rounded-xl shadow p-5 border">
-                <p class="text-gray-500 text-sm"> Total Sales Value</p>
-                <h3 class="text-2xl font-bold mt-2">$124,500.00</h3>
-            </div>
+    {{-- Cards --}}
+    <div class="grid grid-cols-4 gap-5 mb-8">
+        <div class="bg-white rounded-xl shadow p-5 border">
+            <p class="text-gray-500 text-sm">💰 Total Sales Value</p>
+            <h3 class="text-2xl font-bold mt-2">$124,500.00</h3>
+        </div>
 
             <div class="bg-white rounded-xl shadow p-5 border">
                 <p class="text-gray-500 text-sm">Order Count</p>

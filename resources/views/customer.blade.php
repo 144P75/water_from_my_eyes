@@ -114,7 +114,7 @@
 
 
     <div class="modal fade" id="addCustomerModal" tabindex="-1">
-        <div class="modal-dialog">
+        <div div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
 
 
@@ -133,7 +133,7 @@
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm text-gray-700 mb-1">Email</label>
-                            <input type="text" name="c_email" placeholder="e.g. Jane@gmail.com" class="w-full border rounded-lg p-2" required>
+                            <input type="email" name="c_email" placeholder="e.g. Jane@gmail.com" class="w-full border rounded-lg p-2" required>
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm text-gray-700 mb-1">Phone</label>
