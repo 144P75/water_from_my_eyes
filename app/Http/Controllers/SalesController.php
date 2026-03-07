@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Stock;
 use App\Models\Category;
+use Illuminate\Support\Facades\DB;
 
 class SalesController extends Controller
 {
@@ -26,7 +27,14 @@ class SalesController extends Controller
         }
 
         $products = $query->paginate(10);
+        $customers = DB::table('customers')->get();
 
-        return view('sale',compact('products','categories'));
+        return view('sale',compact('products','categories','customers'));
     }
+    //  public function customerList()
+    // {
+    //     $customers = DB::table('customers')->get();
+
+    //     return response()->json($customers);
+    // }
 }
