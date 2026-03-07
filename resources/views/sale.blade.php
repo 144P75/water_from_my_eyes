@@ -16,198 +16,206 @@
     @section('title', 'Sales')
     @section('content')
 
-    <div class="">
+        <div class="">
 
-        <!-- SEARCH -->
-        <!-- SEARCH + FILTER -->
-        <div class="bg-white p-4 rounded-2xl shadow mb-6">
-            <form method="GET" class="flex items-center gap-4">
+            <!-- SEARCH -->
+            <!-- SEARCH + FILTER -->
+            <div class="bg-white p-4 rounded-2xl shadow mb-6">
+                <form method="GET" class="flex items-center gap-4">
 
-                <!-- Search -->
-                <div class="flex-1">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search"
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none">
-                </div>
-
-                <!-- Category -->
-                <select name="category_id"
-                    class="border border-gray-200 rounded-xl px-4 py-2 w-48 focus:ring-2 focus:ring-blue-400">
-
-                    <option value="">All Product</option>
-
-                    @foreach ($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ request('category_id') == $category->id ? 'selected' : '' }}>
-                        {{ $category->category_name }}
-                    </option>
-                    @endforeach
-
-                </select>
-
-                <!-- Stock Filter -->
-                <select name="stock" class="border border-gray-200 rounded-xl px-4 py-2 w-40">
-
-                    <option value="">Status</option>
-                    <option value="in">In Stock</option>
-                    <option value="low">Low Stock</option>
-                    <option value="out">Out of Stock</option>
-
-                </select>
-
-                <button class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition">
-                    Search
-                </button>
-
-            </form>
-        </div>
-
-        <!--  MAIN GRID -->
-        <div class="grid grid-cols-3 gap-6">
-
-            <!--  LEFT SIDE  -->
-            <div class="col-span-2">
-
-                <h2 class="text-xl font-semibold mb-4">Product List</h2>
-
-                <div class="bg-white rounded-2xl shadow overflow-hidden">
-
-                    <table class="w-full text-sm">
-
-                        <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
-                            <tr>
-                                <th class="px-6 py-4 text-left">Product</th>
-                                <th class="px-6 py-4 text-left">Stock</th>
-                                <th class="px-6 py-4 text-left">Status</th>
-                                <th class="px-6 py-4 text-left">Price</th>
-                                <th class="px-6 py-4 text-left">Qty</th>
-                                <th class="px-6 py-4 w-24"></th>
-                            </tr>
-                        </thead>
-
-                        <tbody class="divide-y">
-
-                            @foreach ($products as $product)
-                            <tr class="hover:bg-gray-50">
-
-                                <td class="px-6 py-4 font-medium text-gray-700">
-                                    {{ $product->p_name }}
-                                </td>
-
-                                <td class="px-6 py-4">
-                                    {{ $product->stock->quantity_remaining ?? 0 }}
-                                </td>
-
-                                <td class="px-6 py-4">
-
-                                    @if (($product->stock->quantity_remaining ?? 0) > 20)
-                                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs">
-                                        In Stock
-                                    </span>
-                                    @elseif(($product->stock->quantity_remaining ?? 0) > 0)
-                                    <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs">
-                                        Low Stock
-                                    </span>
-                                    @else
-                                    <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs">
-                                        Out
-                                    </span>
-                                    @endif
-
-                                </td>
-
-                                <td class="px-6 py-4 font-semibold">
-                                    ${{ number_format($product->p_price, 2) }}
-                                </td>
-
-                                <!-- QTY -->
-                                <td class="px-6 py-4 w-24">
-
-                                    <div class="flex items-center gap-2">
-
-                                        <button type="button" onclick="decreaseQty({{ $product->id }})"
-                                            class="bg-gray-200 px-2 py-1 rounded hover:bg-gray-300 text-sm">
-                                            -
-                                        </button>
-
-                                        <input id="qty-{{ $product->id }}" type="number" value="1"
-                                            min="1"
-                                            class="qty-input w-10 text-center border rounded py-1 text-sm">
-
-                                        <button type="button" onclick="increaseQty({{ $product->id }})"
-                                            class="bg-gray-200 px-2 py-1 rounded hover:bg-gray-300 text-sm">
-                                            +
-                                        </button>
-                                        <br>
-                                        <br>
-                                        <button
-                                            class="bg-blue-600 text-white px-4 py-1 rounded-lg hover:bg-blue-700 transition">
-                                            ADD
-                                        </button>
-
-                                </td>
-
-                            </tr>
-                            @endforeach
-
-                        </tbody>
-
-                    </table>
-
-                    <div class="p-4">
-                        {{ $products->links() }}
+                    <!-- Search -->
+                    <div class="flex-1">
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search"
+                            class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none">
                     </div>
 
-                </div>
+                    <!-- Category -->
+                    <select name="category_id"
+                        class="border border-gray-200 rounded-xl px-4 py-2 w-48 focus:ring-2 focus:ring-blue-400">
 
-            </div>
+                        <option value="">All Product</option>
 
-            <!--  RIGHT SIDE  -->
-            <div>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}"
+                                {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                                {{ $category->category_name }}
+                            </option>
+                        @endforeach
 
-                <div class="bg-white p-6 rounded-xl shadow space-y-4">
+                    </select>
 
-                    <h2 class="text-xl font-semibold">Current Order</h2>
-                    <button type="button"
-                        class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-2xl transition duration-200"
-                        data-bs-toggle="modal"
-                        data-bs-target="#customerModal">
-                        Customer
-                    </button>
-                    <input
-                        type="text"
-                        id="selectedCustomer"
-                        placeholder="Select customer"
-                        class="form-control"
-                        readonly>
+                    <!-- Stock Filter -->
+                    <select name="stock" class="border border-gray-200 rounded-xl px-4 py-2 w-40">
 
-                    <input type="hidden" name="customer_id" id="customer_id">
+                        <option value="">Status</option>
+                        <option value="in">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
 
-                    <div class="flex justify-between">
-                        <span>Subtotal</span>
-                        <span>$0.00</span>
-                    </div>
+                    </select>
 
-                    <div class="flex justify-between font-bold text-lg">
-                        <span>Total</span>
-                        <span class="text-blue-600">$0.00</span>
-                    </div>
-
-                    <button
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl transition duration-200">
-                        Complete Sale
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition">
+                        Search
                     </button>
 
-                    {{-- Bottom Buttons --}}
-                    <div class="flex gap-4 mt-4">
-                        <button type="button"
-                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-2xl shadow-md transition duration-200">
-                            Print Receipt
+                </form>
+            </div>
+
+            <!--  MAIN GRID -->
+            <div class="grid grid-cols-3 gap-6">
+
+                <!--  LEFT SIDE  -->
+                <div class="col-span-2">
+
+                    <h2 class="text-xl font-semibold mb-4">Product List</h2>
+
+                    <div class="bg-white rounded-2xl shadow overflow-hidden">
+
+                        <table class="w-full text-sm">
+
+                            <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                                <tr>
+                                    <th class="px-6 py-4 text-left">Product</th>
+                                    <th class="px-6 py-4 text-left">Stock</th>
+                                    <th class="px-6 py-4 text-left">Status</th>
+                                    <th class="px-6 py-4 text-left">Price</th>
+                                    <th class="px-6 py-4 text-left">Qty</th>
+                                    <th class="px-6 py-4 w-24"></th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="divide-y">
+
+                                @foreach ($products as $product)
+                                    <tr class="hover:bg-gray-50">
+
+                                        <td class="px-6 py-4 font-medium text-gray-700">
+                                            {{ $product->p_name }}
+                                        </td>
+
+                                        <td class="px-6 py-4">
+                                            {{ $product->stock->quantity_remaining ?? 0 }}
+                                        </td>
+
+                                        <td class="px-6 py-4">
+
+                                            @if (($product->stock->quantity_remaining ?? 0) > 20)
+                                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs">
+                                                    In Stock
+                                                </span>
+                                            @elseif(($product->stock->quantity_remaining ?? 0) > 0)
+                                                <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs">
+                                                    Low Stock
+                                                </span>
+                                            @else
+                                                <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs">
+                                                    Out Of Stock
+                                                </span>
+                                            @endif
+
+                                        </td>
+
+                                        <td class="px-6 py-4 font-semibold">
+                                            ฿{{ number_format($product->p_price, 2) }}
+                                        </td>
+
+                                        <!-- QTY -->
+                                        <td class="px-6 py-4 w-24">
+
+                                            <div class="flex items-center gap-2">
+
+                                                <button type="button" onclick="decreaseQty({{ $product->id }})"
+                                                    class="bg-gray-200 px-2 py-1 rounded hover:bg-gray-300 text-sm">
+                                                    -
+                                                </button>
+
+                                                <input id="qty-{{ $product->id }}" type="number" value="1"
+                                                    min="1"
+                                                    class="qty-input w-10 text-center border rounded py-1 text-sm">
+
+                                                <button type="button" onclick="increaseQty({{ $product->id }})"
+                                                    class="bg-gray-200 px-2 py-1 rounded hover:bg-gray-300 text-sm">
+                                                    +
+                                                </button>
+                                                <br>
+                                                <br>
+                                                <button
+                                                    class="bg-blue-600 text-white px-4 py-1 rounded-lg hover:bg-blue-700 transition">
+                                                    ADD
+                                                </button>
+
+                                        </td>
+
+                                    </tr>
+                                @endforeach
+
+                            </tbody>
+
+                        </table>
+
+                        <div class="p-4">
+                            {{ $products->links() }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!--  RIGHT SIDE  -->
+                <div>
+
+                    <div class="bg-white p-6 rounded-xl shadow space-y-4">
+
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 class="text-xl font-semibold">Current Order</h2>
+
+                            <button type="button"
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-2xl transition duration-200"
+                                data-bs-toggle="modal" data-bs-target="#customerModal">
+                                Customer
+                            </button>
+                        </div>
+                        <input type="text" id="selectedCustomer" placeholder="Select customer" class="form-control"
+                            readonly>
+
+                        <input type="hidden" name="customer_id" id="customer_id">
+
+                        <div class="flex justify-between items-center mb-3">
+                            Payment Method :<select name="payment_method" id="payment_method"
+                                class="form-select w-40 rounded-lg">
+
+                                <option value="cash">Cash</option>
+                                <option value="promptpay">PromptPay</option>
+                                <option value="card">Credit Card</option>
+
+                            </select>
+                        </div>
+
+                        <br>
+
+                        <div class="flex justify-between font-bold text-lg">
+                            <span>Total</span>
+                            <span class="text-blue-600">$0.00</span>
+                        </div>
+
+                        <button
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl transition duration-200">
+                            Complete Sale
                         </button>
 
-                        <button type="button"
-                            class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-3 rounded-2xl shadow-md transition duration-200">
-                            Cancel
-                        </button>
+                        {{-- Bottom Buttons --}}
+                        <div class="flex gap-4 mt-4">
+                            <button type="button"
+                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-2xl shadow-md transition duration-200">
+                                Print Receipt
+                            </button>
+
+                            <button type="button"
+                                class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-3 rounded-2xl shadow-md transition duration-200">
+                                Cancel
+                            </button>
+                        </div>
+
                     </div>
 
                 </div>
@@ -215,38 +223,30 @@
             </div>
 
         </div>
+        <div class="modal fade" id="customerModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
 
-    </div>
-    <div class="modal fade" id="customerModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+                    <div class="modal-header">
+                        <h5>Select Customer</h5>
+                    </div>
 
-                <div class="modal-header">
-                    <h5>Select Customer</h5>
-                </div>
+                    <div class="modal-body">
 
-                <div class="modal-body">
+                        @foreach ($customers as $customer)
+                            <div class="p-3 border cursor-pointer hover:bg-gray-100"
+                                onclick="selectCustomer('{{ $customer->c_name }}')">
 
-                    @foreach($customers as $customer)
+                                {{ $customer->c_name }}
 
-                    <div
-                        class="p-3 border cursor-pointer hover:bg-gray-100"
-                        onclick="selectCustomer('{{ $customer->c_name }}')">
-
-                        {{ $customer->c_name }}
+                            </div>
+                        @endforeach
 
                     </div>
 
-
-
-
-                    @endforeach
-
                 </div>
-
             </div>
         </div>
-    </div>
 
     @endsection
     <script>

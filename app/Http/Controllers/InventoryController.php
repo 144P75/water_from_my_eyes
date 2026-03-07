@@ -37,7 +37,9 @@ class InventoryController extends Controller
 
         $outOfStock = Stock::where('quantity_remaining', 0)->count();
 
-        $expiringSoon = Stock::whereDate('exp_date', '<=', now()->addDays(7))->count();
+         $expiringSoon = Stock::whereBetween('exp_date', [now(), now()->addDays(7)])
+        ->where('quantity_remaining', '>', 0)
+        ->count();
 
         return view('inventory', compact(
             'products',
