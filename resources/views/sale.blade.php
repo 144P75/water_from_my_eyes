@@ -115,7 +115,7 @@
                                         </td>
 
                                         <td class="px-6 py-4 font-semibold">
-                                            ${{ number_format($product->p_price, 2) }}
+                                            ฿{{ number_format($product->p_price, 2) }}
                                         </td>
 
                                         <!-- QTY -->
@@ -220,6 +220,6 @@
             }
         }
     </script>
-</body>
+ </body>
 
 </html>
