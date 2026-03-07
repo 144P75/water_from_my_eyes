@@ -62,9 +62,7 @@
                             class="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition">
                             + Add New Product
                         </a>
-                        <button class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition">
-                        Search
-                    </button>
+                        
                     </form>
                 </div>
 
