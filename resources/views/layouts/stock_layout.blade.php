@@ -7,7 +7,6 @@
 
     {{-- Tailwind CDN (ใช้ก่อน ถ้ายังไม่ vite) --}}
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
     {{-- Fonts --}}
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
