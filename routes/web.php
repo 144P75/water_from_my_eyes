@@ -12,6 +12,7 @@ use App\Http\Controllers\SalesController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\OrderController;
 use App\Models\Category;
 use App\Models\History;
 /*
@@ -57,8 +58,10 @@ Route::middleware([
 
     /* ----------------------------------Sales-------------------------------------------- */
     // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
-    Route::get('/sales',[SalesController::class,'index'])->name('sales');
+    Route::get('/sales', [SalesController::class, 'index'])->name('sales');
     // Route::get('/customers/list',[SalesController::class,'customerList']);
+    Route::post('/complete-sale', [SalesController::class, 'completeSale'])
+        ->name('complete.sale');
 
 
     /* ----------------------------------Customer-------------------------------------------- */
@@ -96,4 +99,8 @@ Route::middleware([
 
     /* ---------------------------------- Add Product -------------------------------------------- */
     Route::post('/products/store', [ProductController::class, 'store'])->name('products.store');
+
+
+    /* ---------------------------------- Orders -------------------------------------------- */
+    Route::get('/receipt/{id}', [OrderController::class, 'receipt'])->name('receipt');
 });
