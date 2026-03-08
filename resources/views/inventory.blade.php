@@ -131,7 +131,7 @@
 
                                     <!-- STOCK -->
                                     <td class="px-6 py-5 font-medium">
-                                        {{ $product->stock ?? 0 }}
+                                        {{ $product->stock->quantity_remaining ?? 0 }}
                                     </td>
 
                                     <!-- CATEGORY -->
@@ -142,7 +142,7 @@
                                     <!-- STATUS BADGE -->
                                     <td class="px-6 py-5">
                                         @php
-                                            $stock = $product->stock ?? 0;
+                                            $stock = $product->stock->quantity_remaining ?? 0;
                                         @endphp
 
                                         @if ($stock > 20)
