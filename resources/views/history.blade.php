@@ -27,14 +27,7 @@
                 </p>
             </div>
 
-            <div class="flex bg-gray-200 rounded-lg p-1 space-x-1">
-                <button class="px-4 py-1 bg-blue-600 text-white rounded-md text-sm">
-                    Today
-                </button>
-                <button class="px-4 py-1 text-sm rounded-md">Week</button>
-                <button class="px-4 py-1 text-sm rounded-md">Month</button>
-                <button class="px-4 py-1 text-sm rounded-md">Year</button>
-            </div>
+           
         </div>
 
 

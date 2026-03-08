@@ -52,7 +52,7 @@ Route::middleware([
     // Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
     // Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
-
+    Route::get('/inventorydetail', [InventoryController::class, 'inventorydetail'])->name('inventorydetail');
 
     /* ----------------------------------Sales-------------------------------------------- */
     // Route::get('/sales', [Controller::class, 'sales'])->name('sales');

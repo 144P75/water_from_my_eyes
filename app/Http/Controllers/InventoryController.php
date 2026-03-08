@@ -58,4 +58,8 @@ class InventoryController extends Controller
             'expiringSoon'
         ));
     }
+
+     public function inventorydetail() {
+        return view('invendetail');
+    }
 }
