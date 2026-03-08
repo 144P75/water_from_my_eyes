@@ -12,7 +12,7 @@
 <body>
     @extends('layouts.stock_layout')
 
-    @section('title', 'Add Bill')
+    @section('title', 'Stock In')
     @section('content')
     <div class="p-6">
 
@@ -260,39 +260,39 @@
                         <input type="hidden" name="product_id[]" value="${id}">
                     </td>
                     <td class="p-3 text-center">
-                        <input 
-                            type="number" 
-                            min="1" 
-                            name="pd_quantity[]" 
+                        <input
+                            type="number"
+                            min="1"
+                            name="pd_quantity[]"
                             value="1"
-                            class="border rounded w-20 text-center p-1 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                            class="border rounded w-20 text-center p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             required
                         >
                     </td>
                     <td class="p-3 text-center">
-                        <input 
-                            type="number" 
-                            min="0" 
-                            step="0.01" 
-                            name="pd_cost_per_pack[]" 
+                        <input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            name="pd_cost_per_pack[]"
                             placeholder="0.00"
-                            class="border rounded w-24 text-center p-1 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                            class="border rounded w-24 text-center p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             required
                         >
                     </td>
                     <td class="p-3 text-center">
-                        <input 
-                            type="date" 
-                            name="exp_date[]" 
+                        <input
+                            type="date"
+                            name="exp_date[]"
                             min="${today}"
-                            class="border rounded w-32 p-1 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                            class="border rounded w-32 p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             required
                         >
                     </td>
                     <td class="p-3 text-center">
-                        <button 
-                            type="button" 
-                            onclick="removeProduct(this, '${id}')" 
+                        <button
+                            type="button"
+                            onclick="removeProduct(this, '${id}')"
                             class="text-red-500 hover:text-red-700 text-xl font-bold"
                         >
                             ✕
