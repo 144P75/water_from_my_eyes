@@ -15,21 +15,21 @@ use Illuminate\Support\Facades\DB;
 class StockController extends Controller
 {
 
-    public function index()
-    {
+    // public function index()
+    // {
 
-        $suppliers = DB::table('supplier')->get();
-        $products = DB::table('products')->get();
-        $categories = DB::table('categories')->get();
+    //     $suppliers = DB::table('supplier')->get();
+    //     $products = DB::table('products')->get();
+    //     $categories = DB::table('categories')->get();
 
-        $purchaseOrders = DB::table('purchase_orders')->orderBy('po_date', 'desc')->get();
+    //     $purchaseOrders = DB::table('purchase_orders')->orderBy('po_date', 'desc')->get();
 
-        return view('suppliers', compact('purchaseOrders'));
-        return view('stock_add_bill', compact('suppliers', 'products', 'categories', 'purchaseOrders'));
-    }
+    //     return view('suppliers', compact('purchaseOrders'));
+    //     return view('stock_add_bill', compact('suppliers', 'products', 'categories', 'purchaseOrders'));
+    // }
 
 
-    
+
     // หน้า Add Bill
     public function create(Request $request)
     {

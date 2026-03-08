@@ -36,47 +36,9 @@ class SupplierController extends Controller
     }
 
 
-    // public function supadd()
-    // {
-
-    //     $suppliers = DB::table('supplier')->get();
-
-
-
-    //     $bill = [
-    //         'supplier' => 'Singha Supplier',
-    //         'invoice' => 'INV-001',
-    //         'date' => '2026-03-06',
-    //         'status' => 'Paid',
-    //         'po_payment' => 'Cash'
-    //     ];
-
-    //     $products = [
-    //         [
-    //             'name' => 'COKE 1.25L',
-    //             'qty' => 10,
-    //             'price' => 320,
-    //             'total' => 3200
-    //         ],
-    //         [
-    //             'name' => 'NESCAFE',
-    //             'qty' => 5,
-    //             'price' => 204,
-    //             'total' => 1020
-    //         ]
-    //     ];
-
-    //     $total = 4220;
-
-    //     return view('stock_add_supplier', compact('bill', 'products', 'total', 'suppliers'));
-    // }
-
     public function index()
     {
-        // $mode = 'list';
 
-        // $suppliers = DB::table('supplier')->get();
-        // $purchaseOrders = DB::table('purchase_orders')->orderBy('po_date', 'desc')->get();
         $purchaseOrders = DB::table('purchase_orders')
             ->join('supplier', 'purchase_orders.supplier_id', '=', 'supplier.id')
             ->select(
@@ -88,12 +50,5 @@ class SupplierController extends Controller
         return view('suppliers', compact('purchaseOrders'));
     }
 
-    // public function create()
-    // {
-    //     $mode = 'create';
 
-    //     $suppliers = DB::table('supplier')->get();
-
-    //     return view('suppliers', compact('mode', 'suppliers'));
-    // }
 }
