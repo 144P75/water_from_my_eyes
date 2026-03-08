@@ -94,16 +94,19 @@
                                         </td>
 
                                         <td class="px-6 py-4">
-                                            {{ $product->stock->quantity_remaining ?? 0 }}
+                                            {{ $product->stocks->sum('quantity_remaining') }}
                                         </td>
 
                                         <td class="px-6 py-4">
+                                            @php
+                                                $totalStock = $product->stocks->sum('quantity_remaining');
+                                            @endphp
 
-                                            @if (($product->stock->quantity_remaining ?? 0) > 20)
+                                            @if ($totalStock > 20)
                                                 <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs">
                                                     In Stock
                                                 </span>
-                                            @elseif(($product->stock->quantity_remaining ?? 0) > 0)
+                                            @elseif ($totalStock > 0)
                                                 <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs">
                                                     Low Stock
                                                 </span>
@@ -112,12 +115,12 @@
                                                     Out Of Stock
                                                 </span>
                                             @endif
-
                                         </td>
 
                                         <td class="px-6 py-4 font-semibold">
                                             ฿{{ number_format($product->p_price, 2) }}
                                         </td>
+
 
                                         <!-- QTY -->
                                         <td class="px-6 py-4 w-24">
@@ -141,7 +144,9 @@
                                                 <br>
                                                 <button class="add-btn" data-id="{{ $product->id }}"
                                                     data-name="{{ $product->p_name }}"
-                                                    data-price="{{ $product->p_price }}" onclick="addToCart(this)">
+                                                    data-price="{{ $product->p_price }}"
+                                                    data-stock="{{ $product->stocks->sum('quantity_remaining') }}"
+                                                    onclick="addToCart(this)">
                                                     ADD
                                                 </button>
 
@@ -169,12 +174,16 @@
 
                         <div class="flex justify-between items-center mb-3">
                             <h2 class="text-xl font-semibold">Current Order</h2>
+                            <form id="saleForm" action="{{ route('complete.sale') }}" method="POST">
+                                @csrf
 
-                            <button type="button"
-                                class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-2xl transition duration-200"
-                                data-bs-toggle="modal" data-bs-target="#customerModal">
-                                Customer
-                            </button>
+                                <input type="hidden" name="cart_data" id="cart_data">
+                                <input type="hidden" name="change" id="change_hidden">
+                                <button type="button"
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-2xl transition duration-200"
+                                    data-bs-toggle="modal" data-bs-target="#customerModal">
+                                    Customer
+                                </button>
                         </div>
                         <input type="text" id="selectedCustomer" placeholder="Select customer" class="form-control"
                             readonly>
@@ -188,15 +197,16 @@
                                 class="form-select w-40 rounded-lg">
 
                                 <option value="cash">Cash</option>
-                                <option value="promptpay">PromptPay</option>
-                                <option value="card">Credit Card</option>
+                                <option value="transfer">Transfer</option>
+                                <option value="credit">Credit</option>
 
                             </select>
                         </div>
 
                         <div class="flex items-center justify-between mb-3">
                             <label>Receive :</label>
-                            <input type="number" id="receive" class="form-control w-40 text-end" placeholder="0.00">
+                            <input type="number" name="receive" id="receive" class="form-control w-40 text-end"
+                                placeholder="0.00">
                         </div>
 
                         <div class="flex items-center justify-between">
@@ -212,15 +222,16 @@
                             <span id="total" class="text-blue-600">฿0.00</span>
                         </div>
 
-                        <button
+                        <button type="button" onclick="submitSale()"
                             class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl transition duration-200">
                             Complete Sale
                         </button>
 
+                        </form>
                         {{-- Bottom Buttons --}}
                         <div class="flex gap-4 mt-4">
-                            <button type="button"
-                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-2xl shadow-md transition duration-200">
+                            <button onclick="printReceipt(lastOrderId)"
+                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-2xl shadow-md">
                                 Print Receipt
                             </button>
 
@@ -249,7 +260,7 @@
 
                         @foreach ($customers as $customer)
                             <div class="p-3 border cursor-pointer hover:bg-gray-100"
-                                onclick="selectCustomer('{{ $customer->c_name }}')">
+                                onclick="selectCustomer('{{ $customer->id }}','{{ $customer->c_name }}')">
 
                                 {{ $customer->c_name }}
 
@@ -264,14 +275,13 @@
 
     @endsection
     <script>
-        function selectCustomer(name) {
+        function selectCustomer(id, name) {
 
             document.getElementById("selectedCustomer").value = name;
+            document.getElementById("customer_id").value = id;
 
-            // ปิด modal
             var modal = bootstrap.Modal.getInstance(document.getElementById('customerModal'));
             modal.hide();
-
         }
     </script>
 
@@ -296,12 +306,23 @@
 
         function addToCart(button) {
 
+            //  alert("addToCart works");
+
+
             let id = button.dataset.id;
             let name = button.dataset.name;
             let price = parseFloat(button.dataset.price);
+            let stock = parseInt(button.dataset.stock);
 
             let qtyInput = document.getElementById("qty-" + id);
             let qty = parseInt(qtyInput.value);
+            let lastOrderId = null;
+
+            // เช็ค stock
+            if (qty > stock) {
+                alert("Stock not enough");
+                return;
+            }
 
             let existing = cart.find(item => item.id == id);
 
@@ -372,37 +393,70 @@
             renderCart();
 
         }
-    </script>
-    <script>
 
-document.addEventListener("DOMContentLoaded", function(){
+        function submitSale() {
 
-    const receiveInput = document.getElementById("receive");
+            if (cart.length === 0) {
+                alert("Cart is empty");
+                return;
+            }
 
-    receiveInput.addEventListener("input", function(){
+            let customer = document.getElementById("customer_id").value;
 
-        let receive = parseFloat(this.value) || 0;
+            if (!customer) {
+                alert("Please select customer");
+                return;
+            }
 
-        let totalText = document.getElementById("total").innerText;
+            document.getElementById("cart_data").value = JSON.stringify(cart);
+            document.getElementById("change_hidden").value =
+                document.getElementById("change").value;
 
-        // ลบสัญลักษณ์ ฿ ออก
-        totalText = totalText.replace("฿","");
-
-        let total = parseFloat(totalText) || 0;
-
-        let change = receive - total;
-
-        if(change < 0){
-            change = 0;
+            document.getElementById("saleForm").submit();
         }
 
-        document.getElementById("change").value = change.toFixed(2);
+        function printReceipt(orderId) {
 
-    });
+            if (!orderId) {
+                alert("Please complete sale first");
+                return;
+            }
 
-});
+            window.open('/receipt/' + orderId, '_blank');
 
-</script>
+        }
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const receiveInput = document.getElementById("receive");
+
+            receiveInput.addEventListener("input", function() {
+
+                let receive = parseFloat(this.value) || 0;
+
+                let totalText = document.getElementById("total").innerText;
+
+                // ลบสัญลักษณ์ ฿ ออก
+                totalText = totalText.replace("฿", "");
+
+                let total = parseFloat(totalText) || 0;
+
+                let change = receive - total;
+
+                if (change < 0) {
+                    change = 0;
+                }
+
+                document.getElementById("change").value = change.toFixed(2);
+
+            });
+
+        });
+    </script>
+    <script>
+        let lastOrderId = {{ session('order_id') ?? 'null' }};
+    </script>
 
 </body>
 
