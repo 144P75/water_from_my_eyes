@@ -82,7 +82,7 @@ class SupplierController extends Controller
             ->select(
                 'purchase_orders.*',
                 'supplier.s_name'
-            )
+            )->orderBy('created_at','desc')
             ->get();
 
         return view('suppliers', compact('purchaseOrders'));
