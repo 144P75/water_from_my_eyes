@@ -9,6 +9,12 @@ class SupplierController extends Controller
 {
     public function store(Request $request)
     {
+        $request->validate([
+            's_name' => 'required',
+            's_phone' => 'required',
+            's_address' => 'required',
+            's_email' => 'required|email'
+        ]);
 
         DB::table('supplier')->insert([
             's_name' => $request->s_name,
@@ -21,55 +27,28 @@ class SupplierController extends Controller
 
         return back();
     }
-    public function addbill() {
-        return view('stock_add_bill');
-    }
-
-     public function supadd() {
-
-        $bill = [
-            'supplier' => 'Singha Supplier',
-            'invoice' => 'INV-001',
-            'date' => '2026-03-06',
-            'status' => 'Paid',
-            'payment' => 'Cash'
-        ];
-
-        $products = [
-            [
-                'name' => 'COKE 1.25L',
-                'qty' => 10,
-                'price' => 320,
-                'total' => 3200
-            ],
-            [
-                'name' => 'NESCAFE',
-                'qty' => 5,
-                'price' => 204,
-                'total' => 1020
-            ]
-        ];
-
-        $total = 4220;
-
-        return view('stock_add_supplier', compact('bill','products','total'));
-    }
-
-     public function index()
+    public function addbill()
     {
-        $mode = 'list';
-
         $suppliers = DB::table('supplier')->get();
-
-        return view('suppliers', compact('mode','suppliers'));
+        $products = DB::table('products')->get();
+        $categories = DB::table('categories')->get();
+        return view('stock_add_bill', compact('suppliers', 'products', 'categories'));
     }
 
-    public function create()
+
+    public function index()
     {
-        $mode = 'create';
 
-        $suppliers = DB::table('supplier')->get();
+        $purchaseOrders = DB::table('purchase_orders')
+            ->join('supplier', 'purchase_orders.supplier_id', '=', 'supplier.id')
+            ->select(
+                'purchase_orders.*',
+                'supplier.s_name'
+            )->orderBy('created_at','desc')
+            ->get();
 
-        return view('suppliers', compact('mode','suppliers'));
+        return view('suppliers', compact('purchaseOrders'));
     }
+
+
 }

@@ -14,3 +14,16 @@ body {
 .qty-input {
     -moz-appearance: textfield;
 }
+.add-btn{
+    background-color:#2463EB;
+    color:white;
+    border:none;
+    padding:6px 14px;
+    border-radius:12px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background-color:#1d4ed8;
+}

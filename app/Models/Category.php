@@ -10,9 +10,13 @@ class Category extends Model
 {
 
     use SoftDeletes;
+    use HasFactory;
+    protected $fillable = [
+        'category_name'
+    ];
 
     public function products() {
-        
+
         return $this->hasMany(Product::class);
     }
 }

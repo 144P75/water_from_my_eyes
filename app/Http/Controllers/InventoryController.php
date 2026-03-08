@@ -15,9 +15,9 @@ class InventoryController extends Controller
 
         $categories = Category::orderBy('category_name', 'asc')->get();
 
-        $query = Product::with('category');
+        $query = Product::with('category', 'stocks');
 
-        // filter category
+        //filter category
         if ($request->category_id) {
             $query->where('category_id', $request->category_id);
         }
@@ -27,22 +27,42 @@ class InventoryController extends Controller
             $query->where('p_name', 'like', '%' . $request->search . '%');
         }
 
-        $products = $query->get();
+        $allProducts = $query->get();
 
+        if ($request->stock_status) {
+            $products = $allProducts->filter(function ($product) use ($request) {
+                $totalStock = $product->stocks->sum('quantity_remaining');
+
+                switch ($request->stock_status) {
+                    case 'low_stock':
+                        return $totalStock > 0 && $totalStock <= 20;
+
+                    case 'out_stock':
+                        return $totalStock == 0;
+
+                    case 'in_stock':
+                        return $totalStock != 0;
+
+
+                    default:
+                        return $totalStock >= 0;
+                }
+            });
+        } else {
+            $products = $allProducts;
+        }
+
+        // Calculate statistics
         $totalItems = Stock::sum('quantity_remaining');
 
-        $lowStock = Stock::where('quantity_remaining', '<', 50)
-            ->where('quantity_remaining', '>', 0)
-            ->groupBy('product_id')
-            ->select('product_id')
-            ->get()
-            ->count();
+        $lowStock = Product::with('stocks')->get()->filter(function ($product) {
+            $total = $product->stocks->sum('quantity_remaining');
+            return $total > 0 && $total <= 20;
+        })->count();
 
-        $outOfStock = Stock::where('quantity_remaining', 0)
-            ->groupBy('product_id')
-            ->select('product_id')
-            ->get()
-            ->count();
+        $outOfStock = Product::with('stocks')->get()->filter(function ($product) {
+            return $product->stocks->sum('quantity_remaining') == 0;
+        })->count();
 
         $expiringSoon = Stock::whereBetween('exp_date', [now(), now()->addDays(7)])
             ->where('quantity_remaining', '>', 0)
@@ -57,6 +77,45 @@ class InventoryController extends Controller
             'outOfStock',
             'expiringSoon'
         ));
+
+
+
+
+
+        //$products = $query->get();
+
+        // $totalItems = Stock::sum('quantity_remaining');
+
+        // $lowStock = Stock::where('quantity_remaining', '<', 50)
+        //     ->where('quantity_remaining', '>', 0)
+        //     ->groupBy('product_id')
+        //     ->select('product_id')
+        //     ->get()
+        //     ->count();
+
+        // $outOfStock = Stock::where('quantity_remaining', 0)
+        //     ->groupBy('product_id')
+        //     ->select('product_id')
+        //     ->get()
+        //     ->count();
+
+        // $expiringSoon = Stock::whereBetween('exp_date', [now(), now()->addDays(7)])
+        //     ->where('quantity_remaining', '>', 0)
+        //     ->count();
+
+        // return view(
+        //     'inventory',
+        //     compact(
+        //         'products',
+        //         'categories',
+        //         'mode',
+        //         'totalItems',
+        //         'lowStock',
+        //         'outOfStock',
+        //         'expiringSoon'
+        //     )
+
+        // );
     }
 
      public function inventorydetail() {

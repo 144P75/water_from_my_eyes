@@ -7,6 +7,20 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
     <title>Inventory</title>
+
+    <script>
+        // Auto-submit form when search/filter changes
+        let searchTimeout;
+
+        function autoSubmitForm() {
+            document.getElementById('searchForm').submit();
+        }
+
+        function searchWithDelay() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(autoSubmitForm, 500); // ค้นหาหลังพิมพ์หยุด 500ms
+        }
+    </script>
 </head>
 
 <body>
@@ -23,50 +37,48 @@
         @if ($mode == 'list')
         {{-- SEARCH --}}
 
-        <div class="bg-white p-6 rounded-xl shadow mb-6">
-            <form method="GET" action="{{ route('inventory') }}" class="flex items-center gap-6">
+                <div class="bg-white p-6 rounded-xl shadow mb-6">
+                    <form id="searchForm" method="GET" action="{{ route('inventory') }}" class="flex items-center gap-6">
 
+                        <div class="flex-1">
+                            <input type="text" name="search" id="productSearch" value="{{ request('search') }}"
+                                placeholder="Search name product" class="w-full px-4 py-3 rounded-xl border"
+                                oninput="searchWithDelay()">
+                        </div>
 
-                <div class="flex-1 relative">
+                        {{-- Category Filter --}}
+                        <select name="category_id" id="categoryFilter"
+                            class="px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-400"
+                            onchange="autoSubmitForm()">
+                            <option value="">All Product</option>
+                            @foreach ($categories as $cat)
+                                <option value="{{ strtolower($cat->category_name) }}"
+                                    {{ request('category_id') == strtolower($cat->category_name) ? 'selected' : '' }}>
+                                    {{ $cat->category_name }}
+                                </option>
+                            @endforeach
+                        </select>
 
-                    <input type="text" id="productSearch" name="search"
-                        value="{{ request('search') }}"
-                        placeholder="Search name product"
-                        class="w-full px-4 py-3 rounded-xl border">
+                        {{-- Stock Status Filter --}}
+                        <select name="stock_status" class="px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-400"
+                            onchange="autoSubmitForm()">
+                            {{-- <option value="">All Stock Status</option> --}}
+                            <option value="" {{ request('stock_status') == '' ? 'selected' : '' }}>All Stock </option>
+                            <option value="in_stock" {{ request('stock_status') == 'in_stock' ? 'selected' : '' }}>In Stock
+                            </option>
+                            <option value="low_stock" {{ request('stock_status') == 'low_stock' ? 'selected' : '' }}>Low
+                                Stock</option>
+                            <option value="out_stock" {{ request('stock_status') == 'out_stock' ? 'selected' : '' }}>Out of
+                                Stock</option>
+                        </select>
 
-                    <div id="searchResult"
-                        class="absolute w-full bg-white border rounded-lg mt-1 hidden z-50">
-                    </div>
+                        <a href="{{ route('inventory', ['mode' => 'add']) }}"
+                            class="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition">
+                            + Add New Product
+                        </a>
 
+                    </form>
                 </div>
-
-                <select name="category_id" onchange="this.form.submit()" class="px-4 py-3 rounded-xl border">
-
-                    <option value="">All Product</option>
-
-                    @foreach ($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ request('category_id') == $category->id ? 'selected' : '' }}>
-                        {{ $category->category_name }}
-                    </option>
-                    @endforeach
-
-                </select>
-
-                <!-- Stock -->
-                <select name="stock_status" class="px-4 py-3 rounded-xl border bfocus:ring-2 focus:ring-blue-400">
-                    <option value="">In Stock</option>
-                    <option value="low_stock">Low Stock</option>
-                    <option value="out_stock">Out of Stock</option>
-                </select>
-
-                <a href="{{ route('inventory', ['mode' => 'add']) }}"
-                    class="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition">
-                    + Add New Product
-                </a>
-
-            </form>
-        </div>
 
         <div class="grid grid-cols-4 gap-6 mb-6">
 
@@ -96,23 +108,24 @@
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <table class="min-w-full text-sm">
 
-                <!-- HEADER -->
-                <thead class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
-                    <tr>
-                        <th class="px-6 py-4 text-left">Product Info</th>
-                        <th class="px-6 py-4 text-left">Barcode</th>
-                        <th class="px-6 py-4 text-left">In Stock</th>
-                        <th class="px-6 py-4 text-left">Category</th>
-                        <th class="px-6 py-4 text-left">Status</th>
-                        <th class="px-6 py-4 text-left">Price</th>
-                    </tr>
-                </thead>
+                        <!-- HEADER -->
+                        <thead class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4 text-left">Product Info</th>
+                                <th class="px-6 py-4 text-left">Barcode</th>
+                                <th class="px-6 py-4 text-left">Stock</th>
+                                <th class="px-6 py-4 text-left">Category</th>
+                                <th class="px-6 py-4 text-left">Status</th>
+                                <th class="px-6 py-4 text-left">Price</th>
+                                <th class="px-6 py-4 text-left"></th>
+                            </tr>
+                        </thead>
 
                 <!-- BODY -->
                 <tbody class="divide-y divide-gray-100 text-gray-700">
 
-                    @foreach ($products as $product)
-                    <tr class="hover:bg-gray-50 transition">
+                            @forelse ($products as $product)
+                                <tr class="hover:bg-gray-50 transition">
 
                         <!-- PRODUCT INFO -->
                         <td class="px-6 py-5">
@@ -126,26 +139,26 @@
                             </div>
                         </td>
 
-                        <!-- BARCODE -->
-                        <td class="px-6 py-5 text-gray-500">
-                            {{ $product->barcode ?? '-' }}
-                        </td>
+                                    <!-- BARCODE -->
+                                    <td class="px-6 py-5 text-gray-800">
+                                        {{ $product->barcode ?? '-' }}
+                                    </td>
 
-                        <!-- STOCK -->
-                        <td class="px-6 py-5 font-medium">
-                            {{ $product->stock->quantity_remaining ?? 0 }}
-                        </td>
+                                    <!-- STOCK -->
+                                    <td class="px-6 py-5 font-medium">
+                                        {{ $product->stocks->sum('quantity_remaining') }}
+                                    </td>
 
-                        <!-- CATEGORY -->
-                        <td class="px-6 py-5 text-gray-500">
-                            {{ $product->category->category_name ?? '-' }}
-                        </td>
+                                    <!-- CATEGORY -->
+                                    <td class="px-6 py-5 text-gray-800">
+                                        {{ $product->category->category_name ?? '-' }}
+                                    </td>
 
-                        <!-- STATUS BADGE -->
-                        <td class="px-6 py-5">
-                            @php
-                            $stock = $product->stock->quantity_remaining ?? 0;
-                            @endphp
+                                    <!-- STATUS BADGE -->
+                                    <td class="px-6 py-5">
+                                        @php
+                                            $stock = $product->stocks->sum('quantity_remaining');
+                                        @endphp
 
                             @if ($stock > 20)
                             <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-600">
@@ -162,13 +175,28 @@
                             @endif
                         </td>
 
-                        <!-- PRICE -->
-                        <td class="px-6 py-5 font-semibold text-gray-800">
-                            ฿{{ number_format($product->p_price, 2) }}
-                        </td>
+                                    <!-- PRICE -->
+                                    <td class="px-6 py-5 font-medium text-gray-800">
+                                        {{ number_format($product->p_price, 2) }}
+                                    </td>
+                                    <td>
+                                        <a href="#"
+                                            class="flex items-center gap-3 px-4 py-3 rounded-xl  ">
+                                            <span class="material-icons ">more_vert</span>
 
-                    </tr>
-                    @endforeach
+                                        </a>
+                                        {{-- <a href="{{ route('products.show', $product->id) }}" class="text-blue-500 hover:text-blue-700">
+                                            View Details more_vert
+                                        </a> --}}
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="8" class="px-6 py-12 text-center text-gray-400">
+                                        No products found.
+                                    </td>
+                                </tr>
+                            @endforelse
 
                 </tbody>
             </table>
