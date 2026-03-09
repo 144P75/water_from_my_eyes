@@ -98,7 +98,6 @@
                 <section class="space-y-4">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xl font-bold text-text-main">Credit Usage History</h2>
-
                     </div>
                     <div class="bg-white rounded-[2rem] shadow-sm border border-border-base overflow-hidden">
                         <div class="overflow-x-auto">
@@ -108,26 +107,28 @@
                                         <th class="p-6 text-xs font-medium text-text-muted uppercase">Date</th>
                                         <th class="p-6 text-xs font-medium text-text-muted uppercase">Invoice No.</th>
                                         <th class="p-6 text-xs font-medium text-text-muted uppercase">Amount</th>
-                                        <th class="p-6 text-xs font-medium text-text-muted uppercase">Due Date</th>
+                                        <th class="p-6 text-xs font-medium text-text-muted uppercase">Employee</th>
                                         <th class="p-6 text-xs font-medium text-text-muted uppercase">Status</th>
-                                        <th class="p-6 text-xs font-medium text-text-muted uppercase text-right pr-12">Action</th>
+                                        <!-- <th class="p-6 text-xs font-medium text-text-muted uppercase text-right pr-12">Action</th> -->
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-border-base">
+                                    @foreach($purchases as $item)
                                     <tr class="group hover:bg-background-page transition-colors">
-                                        <td class="p-6 font-medium text-text-main">Oct 12, 2023</td>
-                                        <td class="p-6 text-text-muted font-mono text-sm">INV-00124</td>
-                                        <td class="p-6 text-text-main font-bold">$450.00</td>
-                                        <td class="p-6 text-text-muted">Oct 26, 2023</td>
+                                        <td class="p-6 font-medium text-text-main">{{ $item->created_at }}</td>
+                                        <td class="p-6 text-text-muted font-mono text-sm">#{{ str_pad($item->invoice, 3, '0', STR_PAD_LEFT) }}</td>
+                                        <td class="p-6 text-text-main font-bold">${{ number_format($item->amount, 2) }}</td>
+                                        <td class="p-6 text-text-muted">{{ $item->employee_name }}</td>
                                         <td class="p-6">
-                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">Paid</span>
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">{{ $item->status }}</span>
                                         </td>
-                                        <td class="p-6 text-right pr-12">
+                                        <!-- <td class="p-6 text-right pr-12">
                                             <div class="flex items-center justify-end gap-3 opacity-40 group-hover:opacity-100 transition-opacity">
                                                 <button class="text-text-muted hover:text-primary"><span class="material-symbols-outlined">visibility</span></button>
                                             </div>
-                                        </td>
+                                        </td> -->
                                     </tr>
+                                    @endforeach
 
                                 </tbody>
                             </table>
