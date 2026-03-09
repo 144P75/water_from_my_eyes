@@ -22,7 +22,8 @@ class SalesController extends Controller
 
         // search
         if ($request->search) {
-            $query->where('p_name', 'like', '%' . $request->search . '%');
+            $query->where('p_name', 'like', '%' . $request->search . '%')
+                    ->orWhere('barcode', $request->search);
         }
 
         // filter category
