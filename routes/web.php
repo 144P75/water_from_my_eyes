@@ -13,6 +13,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\DashboardController;
 use App\Models\Category;
 use App\Models\History;
 /*
@@ -27,7 +28,8 @@ use App\Models\History;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/login');
+    // return view('welcome');
 });
 
 Route::middleware([
@@ -35,12 +37,17 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dash');
-    })->name('dashboard');
+    // Route::get('/dashboard', function () {
+    //     return view('dash');
+    // })->name('dashboard');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth','verified'])
+    ->name('dashboard');
 
     /* ----------------------------------Dashbroad-------------------------------------------- */
-    // Route::get('/dash', [Controller::class, 'dash'])->name('dash');
+    Route::get('/dash', [Controller::class, 'showdash'])->name('dash');
+    // Route::get('/dashboard', [DashboardController::class, 'index']);
 
 
     /* ----------------------------------History-------------------------------------------- */
