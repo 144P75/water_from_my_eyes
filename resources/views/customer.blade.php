@@ -56,14 +56,14 @@
                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Active Members</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-                <div class="relative w-full sm:w-auto">
+                <!-- <div class="relative w-full sm:w-auto">
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 dark:text-gray-500">
                             <span class="material-icons-outlined text-lg">search</span>
                         </span>
                         <input class="w-full sm:w-64 py-2 pl-9 pr-3 rounded-lg bg-gray-50 border-none focus:ring-2 focus:ring-primary/20 text-sm text-gray-600 dark:text-gray-300 placeholder-gray-400 " placeholder="Search" type="text" />
                     </div>
-                </div>
+                </div> -->
                 <button
                     class="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg shadow-sm"
                     data-bs-toggle="modal" data-bs-target="#addCustomerModal">
