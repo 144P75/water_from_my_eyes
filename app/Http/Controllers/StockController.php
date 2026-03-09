@@ -32,6 +32,7 @@ class StockController extends Controller
 
 
 
+
     // หน้า Add Bill
     public function create(Request $request)
     {
