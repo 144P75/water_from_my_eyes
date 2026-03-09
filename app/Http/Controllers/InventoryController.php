@@ -77,12 +77,28 @@ class InventoryController extends Controller
             'outOfStock',
             'expiringSoon'
         ));
+    }
+
+
+    public function view_detail($id)
+    {
+        $mode = 'detail';
+        $categories = Category::all();
+        $product = Product::with([
+            'category',
+            'stocks' => function ($query) {
+                $query->orderBy('exp_date', 'asc');
+            },
+            'stocks.purchaseDetail.purchaseOrder.supplier'
+        ])->findOrFail($id);
+
+        return view('inventory', compact( 'product', 'mode', 'categories'));
+    }
+}
 
 
 
-
-
-        //$products = $query->get();
+//$products = $query->get();
 
         // $totalItems = Stock::sum('quantity_remaining');
 
@@ -116,9 +132,3 @@ class InventoryController extends Controller
         //     )
 
         // );
-    }
-
-     public function inventorydetail() {
-        return view('invendetail');
-    }
-}

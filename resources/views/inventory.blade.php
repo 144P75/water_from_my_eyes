@@ -180,7 +180,7 @@
                                         {{ number_format($product->p_price, 2) }}
                                     </td>
                                     <td>
-                                        <a href="#"
+                                        <a href="{{ route('inventory.view_detail', $product->id) }}"
                                             class="flex items-center gap-3 px-4 py-3 rounded-xl  ">
                                             <span class="material-icons ">more_vert</span>
 
@@ -190,7 +190,7 @@
                                         </a> --}}
                                     </td>
                                 </tr>
-                                @empty
+                            @empty
                                 <tr>
                                     <td colspan="8" class="px-6 py-12 text-center text-gray-400">
                                         No products found.
@@ -201,172 +201,340 @@
                 </tbody>
             </table>
         </div>
-    </div>
-    @else
-    <!-- ADD PRODUCT PAGE -->
+    @elseif ($mode == 'detail')
+        <div class="space-y-6">
 
-    <div class="max-w-4xl mx-auto">
+            <!-- USER CARD -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
 
-        <!-- Header -->
-        <div class="mb-8">
-            <h1 class="text-2xl font-semibold text-gray-800">Add New Product</h1>
-            <p class="text-sm text-gray-500 mt-1">
-                Create and manage your store inventory efficiently
-            </p>
-        </div>
+                <div class="p-6 border-b border-slate-200 flex justify-between items-center">
 
-        <!-- Card -->
-        <div class="bg-white shadow-sm rounded-2xl p-6 border border-gray-100">
-
-            <form method="POST" action="{{ route('products.store') }}" class="space-y-6">
-                @csrf
-
-                <!-- General Information Title -->
-                <h2 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">
-                    General Information
-                </h2>
-
-                <!-- Product Name -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">
-                        Product Name
-                    </label>
-                    <input type="text" name="p_name"
-                        class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm"
-                        placeholder="e.g. Sparkling Mineral Water 500ml">
-                </div>
-
-                <!-- Category -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">
-                        Category
-                    </label>
-                    <select name="category_id"
-                        class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
-                        <option value="">Select Category</option>
-                        @foreach ($categories as $category)
-                        <option value="{{ $category->id }}">
-                            {{ $category->category_name }}
-                        </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <!-- Divider -->
-                <hr>
-
-                <!-- 3 Column Row -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                    <!-- Product Price -->
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
-                            Product Price
-                        </label>
-                        <input type="number" step="0.01" name="p_price"
-                            class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
-                    </div>
-
-                    <!-- Product Size -->
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
-                            Product Size
-                        </label>
-                        <input type="number" name="p_size"
-                            class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
-                    </div>
-
-                    <!-- Barcode -->
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
-                            Barcode
-                        </label>
-                        <input type="text" name="barcode"
-                            class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                    <div class="flex items-center gap-3">
+                        <h2 class="text-lg font-bold flex-justify-center" >{{ $product->p_name }}</h2>
                     </div>
 
                 </div>
 
-                <!-- Buttons -->
-                <div class="flex justify-end space-x-4 pt-4">
-                    <a href="{{ route('inventory') }}"
-                        class="px-6 py-2 text-sm rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
-                        Cancel
-                    </a>
+                <div class="p-6">
 
-                    <button type="submit"
-                        class="px-6 py-2 text-sm rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">
-                        Save Product
-                    </button>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-600">Product ID</label>
+                            <div class="text-slate-800 font-bold">{{ $product->id }}</div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-600">Product Name</label>
+                            <div class="text-slate-800 font-bold">{{ $product->p_name }}</div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-600">Category</label>
+                            <div class="text-slate-800 font-bold">{{ $product->category->category_name ?? '-' }}</div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-600">Size</label>
+                            <div class="text-slate-800 font-bold">
+                                {{ $product->p_size ?? '-' }}
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-600">Barcode</label>
+                            <div class="text-slate-800 font-bold">{{ $product->barcode ?? '-' }}</div>
+                        </div>
+
+                    </div>
+
                 </div>
 
-            </form>
+            </section>
 
-        </div>
-    </div>
-    {{-- </div> --}}
-    @endif
-    @endsection
 
-    <script>
+            <!-- TABLE CARD -->
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
 
-let products = [
-@foreach($products as $product)
-{
-name: "{{ strtolower($product->p_name) }}"
-},
-@endforeach
-];
+                <div class="p-6 border-b border-slate-200 flex justify-between items-center">
 
-const searchInput = document.getElementById("productSearch");
-const resultBox = document.getElementById("searchResult");
+                    <div class="flex items-center gap-3">
 
-if (searchInput) {
+                        <h2 class="text-lg font-bold">Stock Lot</h2>
+                    </div>
 
-    searchInput.addEventListener("keyup", function(){
+                    {{-- <form method="GET" action="{{ route('user_acc') }}" class="flex items-center gap-6">
 
-        let keyword = this.value.toLowerCase();
+                        <div class="flex-1">
+                            <input type="text" name="search" value="{{ request('search') }}"
+                                placeholder="Search name Employee" class="w-full px-4 py-3 rounded-xl border">
+                        </div>
 
-        resultBox.innerHTML = "";
+                        <select name="role" onchange="this.form.submit()" class="px-4 py-3 rounded-xl border">
 
-        if(keyword.length === 0){
-            resultBox.classList.add("hidden");
-            return;
-        }
+                            <option value="">All Roles</option>
 
-        let filtered = products.filter(p => p.name.startsWith(keyword));
+                            <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>
+                                Admin
+                            </option>
 
-        filtered.slice(0,5).forEach(p => {
+                            <option value="salesman" {{ request('role') == 'salesman' ? 'selected' : '' }}>
+                                Salesman
+                            </option>
 
-            let item = document.createElement("div");
+                        </select>
 
-            item.className = "px-4 py-2 hover:bg-gray-100 cursor-pointer";
+                    </form> --}}
 
-            item.innerText = p.name;
+                    {{-- <a href="{{ route('user.create') }}"
+                        class="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition">
+                        + Add New Employee
+                    </a> --}}
 
-            item.onclick = function(){
+                </div>
 
-                searchInput.value = p.name;
 
-                resultBox.classList.add("hidden");
+                <div class="overflow-x-auto">
 
-            };
+                    <table class="min-w-full text-sm">
 
-            resultBox.appendChild(item);
+                        <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
 
-        });
+                            <tr>
+                                <th class="px-6 py-4 text-left">Stock ID</th>
+                                <th class="px-6 py-4 text-left">Received</th>
+                                <th class="px-6 py-4 text-left">Remaining</th>
+                                <th class="px-6 py-4 text-left">Cost/Pack</th>
+                                <th class="px-6 py-4 text-left">Received Date</th>
+                                <th class="px-6 py-4 text-left">Exp Date</th>
+                            </tr>
 
-        if(filtered.length > 0){
-            resultBox.classList.remove("hidden");
-        }else{
-            resultBox.classList.add("hidden");
-        }
+                        </thead>
 
-    });
+                        <tbody>
 
-}
+                            @forelse ($product->stocks as $stock)
+                                @php
+                                    // ตรวจสอบว่ามี purchaseDetail หรือไม่
+                                    $purchaseDetail = $stock->purchaseDetail;
+                                    $purchaseOrder = $purchaseDetail?->purchaseOrder;
+                                    $supplier = $purchaseOrder?->supplier;
+                                @endphp
+                                <tr class="border-b hover:bg-gray-50">
 
-</script>
-</body>
+                                    <td class="px-6 py-4">{{ $stock->id }}</td>
+                                    <td class="px-6 py-4">{{ $stock->quantity_received }}</td>
+                                    <td class="px-6 py-4 font-medium">{{ $stock->quantity_remaining }}</td>
+                                    <td class="px-6 py-4">{{ number_format($stock->cost_per_pack, 2) }}</td>
+                                    <td class="px-6 py-4">
+                                        {{ $stock->received_date ? $stock->received_date->format('Y-m-d') : '-' }}</td>
+                                    <td class="px-6 py-4">{{ $stock->exp_date ? $stock->exp_date->format('Y-m-d') : '-' }}
+                                    </td>
 
-</html>
+                                </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="7" class="px-6 py-12 text-center text-gray-400">
+                                            No stock records found.
+                                        </td>
+                                    </tr>
+                                @endforelse
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+            {{-- <div class="max-w-4xl mx-auto">
+
+            <!-- Header -->
+            <div class="mb-8">
+                <a href="{{ route('inventory') }}" class="text-slate-600 hover:text-slate-800 mb-4 inline-block">
+                    ← Back to Inventory
+                </a>
+                <h1 class="text-2xl font-semibold text-gray-800">{{ $product->p_name }}</h1>
+                <p class="text-sm text-gray-500 mt-1">
+                    View detailed stock information and purchase history
+                </p>
+            </div>
+
+            <!-- Product Info Card -->
+            <div class="bg-white shadow-sm rounded-2xl p-6 border border-gray-100 mb-6">
+                <div class="grid grid-cols-4 gap-6">
+                    <div>
+                        <p class="text-sm text-gray-500">Category</p>
+                        <p class="font-medium">{{ $product->category->category_name ?? '-' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Price</p>
+                        <p class="font-medium">฿{{ number_format($product->p_price, 2) }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Size</p>
+                        <p class="font-medium">{{ $product->p_size }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Total Stock</p>
+                        <p class="font-medium">{{ $product->stocks->sum('quantity_remaining') }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white shadow-sm rounded-2xl p-6 border border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Stock History</h2>
+
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+                        <tr>
+                            <th class="px-6 py-4 text-left">Supplier</th>
+                            <th class="px-6 py-4 text-left">Contact</th>
+                            <th class="px-6 py-4 text-left">Received</th>
+                            <th class="px-6 py-4 text-left">Remaining</th>
+                            <th class="px-6 py-4 text-left">Cost/Pack</th>
+                            <th class="px-6 py-4 text-left">Received Date</th>
+                            <th class="px-6 py-4 text-left">Exp Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-100 text-gray-700">
+                        @forelse ($product->stocks as $stock)
+                            @php
+                                // ตรวจสอบว่ามี purchaseDetail หรือไม่
+                                $purchaseDetail = $stock->purchaseDetail;
+                                $purchaseOrder = $purchaseDetail?->purchaseOrder;
+                                $supplier = $purchaseOrder?->supplier;
+                            @endphp
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="px-6 py-4">{{ $supplier?->s_name ?? '-' }}</td>
+                                <td class="px-6 py-4">{{ $supplier?->s_email ?? '-' }}</td>
+                                <td class="px-6 py-4">{{ $stock->quantity_received }}</td>
+                                <td class="px-6 py-4 font-medium">{{ $stock->quantity_remaining }}</td>
+                                <td class="px-6 py-4">฿{{ number_format($stock->cost_per_pack, 2) }}</td>
+                                <td class="px-6 py-4">
+                                    {{ $stock->received_date ? $stock->received_date->format('Y-m-d') : '-' }}</td>
+                                <td class="px-6 py-4">{{ $stock->exp_date ? $stock->exp_date->format('Y-m-d') : '-' }}
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-6 py-12 text-center text-gray-400">
+                                    No stock records found.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+        </div> --}}
+        @else
+            <!-- ADD PRODUCT PAGE -->
+
+            <div class="max-w-4xl mx-auto">
+
+                <!-- Header -->
+                <div class="mb-8">
+                    <h1 class="text-2xl font-semibold text-gray-800">Add New Product</h1>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Create and manage your store inventory efficiently
+                    </p>
+                </div>
+
+                <!-- Card -->
+                <div class="bg-white shadow-sm rounded-2xl p-6 border border-gray-100">
+
+                    <form method="POST" action="{{ route('products.store') }}" class="space-y-6">
+                        @csrf
+
+                        <!-- General Information Title -->
+                        <h2 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">
+                            General Information
+                        </h2>
+
+                        <!-- Product Name -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Product Name
+                            </label>
+                            <input type="text" name="p_name"
+                                class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                                placeholder="e.g. Sparkling Mineral Water 500ml">
+                        </div>
+
+                        <!-- Category -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Category
+                            </label>
+                            <select name="category_id"
+                                class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                                <option value="">Select Category</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">
+                                        {{ $category->category_name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Divider -->
+                        <hr>
+
+                        <!-- 3 Column Row -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                            <!-- Product Price -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Product Price
+                                </label>
+                                <input type="number" step="0.01" name="p_price"
+                                    class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                            </div>
+
+                            <!-- Product Size -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Product Size
+                                </label>
+                                <input type="number" name="p_size"
+                                    class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                            </div>
+
+                            <!-- Barcode -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Barcode
+                                </label>
+                                <input type="text" name="barcode"
+                                    class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                            </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex justify-end space-x-4 pt-4">
+                            <a href="{{ route('inventory') }}"
+                                class="px-6 py-2 text-sm rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                class="px-6 py-2 text-sm rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">
+                                Save Product
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+            {{-- </div> --}}
+            @endif
+        @endsection
+    </body>
+
+    </html>

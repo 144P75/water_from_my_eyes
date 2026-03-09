@@ -12,6 +12,7 @@ use App\Http\Controllers\SalesController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\OrderController;
 use App\Models\Category;
 use App\Models\History;
 /*
@@ -52,12 +53,16 @@ Route::middleware([
     // Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
     // Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
-    Route::get('/inventorydetail', [InventoryController::class, 'inventorydetail'])->name('inventorydetail');
+    // Route::get('/inventorydetail', [InventoryController::class, 'inventorydetail'])->name('inventorydetail');
+    Route::get('/inventory/{id}', [InventoryController::class, 'view_detail'])->name('inventory.view_detail'); // เพิ่ม
+
 
     /* ----------------------------------Sales-------------------------------------------- */
     // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
     Route::get('/sales', [SalesController::class, 'index'])->name('sales');
     // Route::get('/customers/list',[SalesController::class,'customerList']);
+    Route::post('/complete-sale', [SalesController::class, 'completeSale'])
+        ->name('complete.sale');
 
 
     /* ----------------------------------Customer-------------------------------------------- */
@@ -76,7 +81,7 @@ Route::middleware([
     /* ----------------------------------Stock-------------------------------------------- */
     // Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
     // Route::get('/stock_in/create', [StockController::class, 'create'])->name('stock_in.create');
-    // Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');  
+    // Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');
     // Route::post('/stock_in/add_supplier', [StockController::class, 'Add_Supplier'])->name('stock_in.add_supplier');
 
     Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
@@ -95,4 +100,8 @@ Route::middleware([
 
     /* ---------------------------------- Add Product -------------------------------------------- */
     Route::post('/products/store', [ProductController::class, 'store'])->name('products.store');
+
+
+    /* ---------------------------------- Orders -------------------------------------------- */
+    Route::get('/receipt/{id}', [OrderController::class, 'receipt'])->name('receipt');
 });
