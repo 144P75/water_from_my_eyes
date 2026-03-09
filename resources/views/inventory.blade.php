@@ -31,11 +31,11 @@
 
     @section('content')
 
-        {{-- <div class="min-h-screen bg-gray-50 p-6"> --}}
-        <div class="p- max-w-7xl mx-auto">
+    {{-- <div class="min-h-screen bg-gray-50 p-6"> --}}
+    <div class="p- max-w-7xl mx-auto">
 
-            @if ($mode == 'list')
-                {{-- SEARCH --}}
+        @if ($mode == 'list')
+        {{-- SEARCH --}}
 
                 <div class="bg-white p-6 rounded-xl shadow mb-6">
                     <form id="searchForm" method="GET" action="{{ route('inventory') }}" class="flex items-center gap-6">
@@ -80,33 +80,33 @@
                     </form>
                 </div>
 
-                <div class="grid grid-cols-4 gap-6 mb-6">
+        <div class="grid grid-cols-4 gap-6 mb-6">
 
-                    <div class="bg-white p-6 rounded-xl shadow">
-                        <p>Total Items</p>
-                        <h2>{{ $totalItems }}</h2>
-                    </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p>Total Items</p>
+                <h2>{{ $totalItems }}</h2>
+            </div>
 
-                    <div class="bg-white p-6 rounded-xl shadow">
-                        <p>Low Stock</p>
-                        <h2>{{ $lowStock }}</h2>
-                    </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p>Low Stock</p>
+                <h2>{{ $lowStock }}</h2>
+            </div>
 
-                    <div class="bg-white p-6 rounded-xl shadow">
-                        <p>Expiring Soon</p>
-                        <h2>{{ $expiringSoon }}</h2>
-                    </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p>Expiring Soon</p>
+                <h2>{{ $expiringSoon }}</h2>
+            </div>
 
-                    <div class="bg-white p-6 rounded-xl shadow">
-                        <p>Out of stock</p>
-                        <h2>{{ $outOfStock }}</h2>
-                    </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p>Out of stock</p>
+                <h2>{{ $outOfStock }}</h2>
+            </div>
 
-                </div>
-                <h2 class="text-xl font-semibold text-gray-800 mb-4">Product List</h2>
+        </div>
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Product List</h2>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <table class="min-w-full text-sm">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <table class="min-w-full text-sm">
 
                         <!-- HEADER -->
                         <thead class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
@@ -121,23 +121,23 @@
                             </tr>
                         </thead>
 
-                        <!-- BODY -->
-                        <tbody class="divide-y divide-gray-100 text-gray-700">
+                <!-- BODY -->
+                <tbody class="divide-y divide-gray-100 text-gray-700">
 
                             @forelse ($products as $product)
                                 <tr class="hover:bg-gray-50 transition">
 
-                                    <!-- PRODUCT INFO -->
-                                    <td class="px-6 py-5">
-                                        <div>
-                                            <div class="font-medium text-gray-800">
-                                                {{ $product->p_name }}
-                                            </div>
-                                            <div class="text-xs text-gray-400">
-                                                Size: {{ $product->p_size }}
-                                            </div>
-                                        </div>
-                                    </td>
+                        <!-- PRODUCT INFO -->
+                        <td class="px-6 py-5">
+                            <div>
+                                <div class="font-medium text-gray-800">
+                                    {{ $product->p_name }}
+                                </div>
+                                <div class="text-xs text-gray-400">
+                                    Size: {{ $product->p_size }}
+                                </div>
+                            </div>
+                        </td>
 
                                     <!-- BARCODE -->
                                     <td class="px-6 py-5 text-gray-800">
@@ -160,20 +160,20 @@
                                             $stock = $product->stocks->sum('quantity_remaining');
                                         @endphp
 
-                                        @if ($stock > 20)
-                                            <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-600">
-                                                In Stock
-                                            </span>
-                                        @elseif($stock > 0)
-                                            <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-600">
-                                                Low Stock
-                                            </span>
-                                        @else
-                                            <span class="px-3 py-1 text-xs rounded-full bg-red-100 text-red-600">
-                                                Out of Stock
-                                            </span>
-                                        @endif
-                                    </td>
+                            @if ($stock > 20)
+                            <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-600">
+                                In Stock
+                            </span>
+                            @elseif($stock > 0)
+                            <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-600">
+                                Low Stock
+                            </span>
+                            @else
+                            <span class="px-3 py-1 text-xs rounded-full bg-red-100 text-red-600">
+                                Out of Stock
+                            </span>
+                            @endif
+                        </td>
 
                                     <!-- PRICE -->
                                     <td class="px-6 py-5 font-medium text-gray-800">
@@ -198,9 +198,8 @@
                                 </tr>
                             @endforelse
 
-                        </tbody>
-                    </table>
-                </div>
+                </tbody>
+            </table>
         </div>
     @elseif ($mode == 'detail')
         <div class="space-y-6">
