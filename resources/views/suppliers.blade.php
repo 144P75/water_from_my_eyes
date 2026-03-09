@@ -7,7 +7,14 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-
+    <script>
+        function checkPhone(){
+            let checkP = document.getElementById("s_phone").value
+            if(checkP.length != 10){
+                alert("เบอร์โทรศัพท์ต้องมีทั้งหมด 10 หลัก")
+            }
+        }
+    </script>
     <title>Stock In</title>
 </head>
 
@@ -126,6 +133,9 @@
 
                 <input type="tel"
                     name="s_phone"
+                    pattern="0[0-9]{10}"
+                    id="s_phone"
+                    onblur="checkPhone()"
                     required
                     class="w-full border p-2 rounded mb-3"
                     placeholder="Phone">
