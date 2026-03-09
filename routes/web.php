@@ -43,10 +43,9 @@ Route::middleware([
 
 
     /* ----------------------------------History-------------------------------------------- */
-    Route::get('/history', [Controller::class, 'history'])->name('history');
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
-    Route::get('/history2', [HistoryController::class, 'his2'])->name('history2');
-    Route::get('/history', [HistoryController::class, 'index'])->name('history');
+
+    Route::get('/history2/{id}', [HistoryController::class, 'his2'])->name('hisdetail');
 
 
     /* ----------------------------------Inventory-------------------------------------------- */
@@ -57,7 +56,7 @@ Route::middleware([
 
     /* ----------------------------------Sales-------------------------------------------- */
     // Route::get('/sales', [Controller::class, 'sales'])->name('sales');
-    Route::get('/sales',[SalesController::class,'index'])->name('sales');
+    Route::get('/sales', [SalesController::class, 'index'])->name('sales');
     // Route::get('/customers/list',[SalesController::class,'customerList']);
 
 
