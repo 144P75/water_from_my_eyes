@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             </div>
             <h1 class=" font-extrabold text-xl">
-                <span class="text-primary">Stock<span class="text-blue-600">gay</span></span>
+                <span class="text-primary">Stock<span class="text-blue-600">Drinks</span></span>
             </h1>
         </div>
 
