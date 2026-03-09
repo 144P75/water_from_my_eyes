@@ -49,12 +49,19 @@
         <main class="flex-1 flex flex-col overflow-y-auto w-full ">
             <!-- Header -->
             <!-- Page Content -->
-            <div class="p-8 max-w-6xl mx-auto w-full space-y-8">
+            <div class="p-2 max-w-5xl mx-auto w-full space-y-8">
                 <!-- Customer Profile Card -->
+                <div class=" flex justify-left">
+                    <a href="{{ route('customers') }}" class="text-blue-500 hover:text-blue-800 font-medium text-sm ">Back</a>
+                </div>
+                {{-- <a href="{{ route('customers') }}" class="text-slate-600 hover:text-slate-800 mb-4 inline-block">
+                    ← Back to Inventory
+                </a> --}}
                 <section class="bg-white rounded-[2rem] shadow-sm border border-border-base overflow-hidden">
                     <div class="flex flex-col md:flex-row">
                         <div class="w-full p-8">
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12">
+                            {{-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> --}}
                                 <div class="md:col-span-3 pb-6 border-b border-border-base flex items-center justify-between">
                                     <div>
                                         <!-- <h3 class="text-2xl font-bold text-text-main">Jane Cooper</h3> -->
@@ -128,9 +135,7 @@
                     </div>
                 </section>
                 <!-- Action Footer -->
-                <div class="mt-8 flex justify-end">
-                    <button class="text-[#4482FF] hover:underline font-medium text-sm">Back</button>
-                </div>
+
             </div>
         </main>
     </div>

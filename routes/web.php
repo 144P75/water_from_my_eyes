@@ -51,16 +51,17 @@ Route::middleware([
 
 
     /* ----------------------------------History-------------------------------------------- */
-    Route::get('/history', [Controller::class, 'history'])->name('history');
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
-    Route::get('/history2', [HistoryController::class, 'his2'])->name('history2');
-    Route::get('/history', [HistoryController::class, 'index'])->name('history');
+
+    Route::get('/history2/{id}', [HistoryController::class, 'his2'])->name('hisdetail');
 
 
     /* ----------------------------------Inventory-------------------------------------------- */
     // Route::get('/inventory', [Controller::class, 'inventory'])->name('inventory');
     // Route::get('/inventory', [CategoryController::class, 'inventoryDrop'])->name('inventory');
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
+    // Route::get('/inventorydetail', [InventoryController::class, 'inventorydetail'])->name('inventorydetail');
+    Route::get('/inventory/{id}', [InventoryController::class, 'view_detail'])->name('inventory.view_detail'); // เพิ่ม
 
 
     /* ----------------------------------Sales-------------------------------------------- */
@@ -87,7 +88,7 @@ Route::middleware([
     /* ----------------------------------Stock-------------------------------------------- */
     // Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
     // Route::get('/stock_in/create', [StockController::class, 'create'])->name('stock_in.create');
-    // Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');  
+    // Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');
     // Route::post('/stock_in/add_supplier', [StockController::class, 'Add_Supplier'])->name('stock_in.add_supplier');
 
     Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
