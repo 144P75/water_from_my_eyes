@@ -64,6 +64,14 @@
                         <p class="text-gray-700 font-medium">{{ $bill->supplier_name ?? '' }}</p>
                     </div>
                     <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Supplier Phone</p>
+                        <p class="text-gray-700 font-medium">{{ $bill->s_phone ?? '' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Supplier Email </p>
+                        <p class="text-gray-700 font-medium">{{ $bill->s_email ?? '' }}</p>
+                    </div>
+                    <div>
                         <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Employee Name</p>
                         <p class="text-gray-700 font-medium">{{ $bill->employee_name ?? '' }}</p>
                     </div>

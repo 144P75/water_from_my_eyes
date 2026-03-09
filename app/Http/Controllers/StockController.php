@@ -141,6 +141,8 @@ class StockController extends Controller
             ->select(
                 'purchase_orders.*',
                 'supplier.s_name as supplier_name',
+                'supplier.s_phone as s_phone',
+                'supplier.s_email as s_email',
                 'users.name as employee_name'
             )
             ->first();

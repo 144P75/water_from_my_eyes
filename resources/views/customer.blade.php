@@ -138,7 +138,7 @@
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm text-gray-700 mb-1">Phone</label>
-                            <input type="text" name="c_phone" placeholder="e.g. (123) 456-7890" class="w-full border rounded-lg p-2" required>
+                            <input type="tel" pattern="0[0-9]{10}" name="c_phone" placeholder="e.g. 0123456789" class="w-full border rounded-lg p-2" required>
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm text-gray-700 mb-1">Address</label>
