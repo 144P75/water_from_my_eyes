@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-    
+
     <title>Stock In</title>
 </head>
 
@@ -23,7 +23,7 @@
             <h1 class="text-2xl font-semibold">Stock In</h1>
 
             <div class="flex gap-3">
-                
+
 
                 <a href="{{ route('stock_in.create') }}"
                     class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm">
@@ -47,7 +47,7 @@
                 <thead class="border-b bg-gray-50 text-gray-600">
                     <tr>
                         <th class="p-4">Supplier Name</th>
-                        
+
                         <th class="p-4">Total</th>
                         <th class="p-4">Date</th>
                         <th class="p-4">Detail</th>
@@ -85,7 +85,7 @@
 
                     @endforelse
 
-                </tbody> 
+                </tbody>
 
             </table>
 
@@ -124,7 +124,7 @@
                     class="w-full border p-2 rounded mb-3"
                     placeholder="Email">
 
-                <input type="text"
+                <input type="tel"
                     name="s_phone"
                     required
                     class="w-full border p-2 rounded mb-3"
