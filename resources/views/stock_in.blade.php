@@ -62,7 +62,7 @@
                         <td class="p-4">{{ $sup->created_at }}</td>
 
                         <td class="p-4">
-                            <button class="text-blue-500 hover:underline">
+                            <button class="text-blue-500 hover:underline" >
                                 View
                             </button>
                         </td>

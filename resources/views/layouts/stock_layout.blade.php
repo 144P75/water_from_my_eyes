@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 History
             </a>
 
-            <a href="{{ route('suppliers') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('suppliers') }}">
+            <a href="{{ route('stock_in') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ active('stock_in') }}">
                 <span class="material-icons">store</span>
                 Stock in
             </a>

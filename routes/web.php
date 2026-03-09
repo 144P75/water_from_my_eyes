@@ -72,7 +72,7 @@ Route::middleware([
     Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers');
     Route::post('/suppliers', [SupplierController::class, 'store'])->name('supplier.store');
     Route::get('/stockaddsup', [SupplierController::class, 'supadd'])->name('supadd');
-    Route::get('/stockaddbill', [SupplierController::class, 'addbill'])->name('addbill');
+    // Route::get('/stockaddbill', [SupplierController::class, 'addbill'])->name('addbill');
 
     /* ----------------------------------Stock-------------------------------------------- */
     // Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
@@ -81,9 +81,16 @@ Route::middleware([
     // Route::post('/stock_in/add_supplier', [StockController::class, 'Add_Supplier'])->name('stock_in.add_supplier');
 
     Route::get('/stock_in', [StockController::class, 'index'])->name('stock_in');
-    Route::get('/stock_in/create', [StockController::class, 'create'])->name('stock_in.create');
-    Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');
-    Route::get('/stock_in/{id}', [StockController::class, 'show'])->name('stock_in.show'); // เพิ่ม
+
+Route::get('/stock_in/create', [StockController::class, 'create'])->name('stock_in.create');
+Route::post('/stock_in/store', [StockController::class, 'store'])->name('stock_in.store');
+
+Route::get('/stock_in/{id}', [StockController::class, 'showdetail']);
+Route::get('/stockdetail/{id}', [StockController::class, 'showdetail'])->name('stockdetail');
+
+Route::put('/stock_in/{id}', [StockController::class, 'update'])->name('stock_in.update');
+Route::get('/stock_in/{id}/edit', [StockController::class, 'edit'])->name('stock_in.edit');
+Route::delete('/stock_in/{id}', [StockController::class, 'destroy'])->name('stock_in.destroy');
 
     /* ----------------------------------User_Settings-------------------------------------------- */
     Route::get('/user_acc', [UserController::class, 'user_acc'])->name('user_acc');

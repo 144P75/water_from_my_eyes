@@ -1,148 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
-    <title>Suppliers Page</title>
+    <title>Stock Detail</title>
 </head>
+
 <body>
-@extends('layouts.stock_layout')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @extends('layouts.stock_layout')
+    @section('title', 'Stock Detail')
+    @section('content')
+    @if(session('error'))
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Cannot Edit Bill',
+            text: '{{ session("error") }}',
+            confirmButtonText: 'OK'
+        });
+    </script>
+    @endif
 
-@section('title', 'Suppliers')
-@section('content')
-<div class="p-6">
+    <!-- Main Content: Bill Detail Section -->
+    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <!-- Header Actions -->
+        <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+            <h2 class="text-xl font-bold text-gray-800">Bill Detail</h2>
+            <div class="flex gap-3">
+                @if(isset($bill) && !$stockUsed)
+                <a href="{{ route('stock_in.edit',$bill->id) }}"
+                    class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                    Edit
+                </a>
+                <form action="{{ route('stock_in.destroy',$bill->id) }}" method="POST"
+                    onsubmit="return confirm('Delete this bill?')">
+                    @csrf
+                    @method('DELETE')
 
-    <!-- Header -->
-    <div class="flex justify-between items-center mb-6">
+                    <button
+                        class="px-6 py-2 border border-red-200 text-red-600 rounded-lg hover:bg-red-50">
+                        Delete
+                    </button>
 
-        <h1 class="text-2xl font-semibold">
-            Bill Detail
-        </h1>
+                </form>
+                @endif
 
-        <div class="flex gap-3">
-
-            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">
-                Edit
-            </button>
-
-            <button class="px-4 py-2 bg-red-100 text-red-600 rounded-lg">
-                Delete
-            </button>
-
+            </div>
         </div>
 
+        <div class="p-8">
+            <!-- Bill Info Grid -->
+            <div class="mb-10">
+                <div class="flex items-center gap-2 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800">Bill Info</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Supplier Name</p>
+                        <p class="text-gray-700 font-medium">{{ $bill->supplier_name ?? '' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Employee Name</p>
+                        <p class="text-gray-700 font-medium">{{ $bill->employee_name ?? '' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Date</p>
+                        <p class="text-gray-700 font-medium">{{ $bill->po_date ?? '' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Payment Method</p>
+                        <div class="flex items-center gap-2 text-gray-700 font-medium">
+                            <span>{{ $bill->po_payment ?? '' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product List Table -->
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800">รายการสินค้าที่เข้าร้าน</h3>
+                </div>
+
+                <div class="border border-gray-100 rounded-xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-100">
+                                <th class="p-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Product Name</th>
+                                <th class="p-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Quantity</th>
+                                <th class="p-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Unit Price (ราคาต่อชิ้น)</th>
+                                <th class="p-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Total Price (ราคารวม)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-50">
+                            @foreach($items as $item)
+                            <tr>
+                                <td class="p-4 text-gray-700">{{ $item->product_name }}</td>
+                                <td class="p-4 text-gray-600 text-center">{{ $item->pd_quantity }} แพ็ค</td>
+                                <td class="p-4 text-gray-600 text-right">฿{{ number_format($item->pd_cost_per_pack, 2) }}</td>
+                                <td class="p-4 text-gray-800 font-bold text-right">฿{{ number_format($item->total, 2) }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-blue-50/30">
+                                <td colspan="3" class="p-6 text-right font-bold text-gray-600">TOTAL AMOUNT:</td>
+                                <td class="p-6 text-right text-2xl font-bold text-blue-600">{{ number_format($items->sum('total'),2) }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
+    @endsection
+    <script>
+function confirmDelete(id) {
 
+    Swal.fire({
+        title: 'Delete Bill?',
+        text: "This action cannot be undone.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it'
+    }).then((result) => {
 
-    <!-- Bill Information -->
-    <div class="bg-white rounded-xl shadow p-6 mb-6">
+        if (result.isConfirmed) {
 
-        <div class="grid grid-cols-5 gap-6 text-sm">
+            let form = document.getElementById('delete-form');
+            form.action = '/stock_in/' + id;
+            form.submit();
 
-            <div>
-                <p class="text-gray-400">SUPPLIER NAME</p>
-                <!-- <p class="font-medium">{{ $bill['supplier'] }}</p> -->
-            </div>
+        }
 
-            <div>
-                <p class="text-gray-400">INVOICE NUMBER</p>
-                <!-- <p class="font-medium">{{ $bill['invoice'] }}</p> -->
-            </div>
+    });
+}
+</script>
 
-            <div>
-                <p class="text-gray-400">DATE</p>
-                <!-- <p class="font-medium">{{ $bill['date'] }}</p> -->
-            </div>
-
-            <div>
-                <p class="text-gray-400">STATUS</p>
-
-                <span class="px-3 py-1 text-xs bg-green-100 text-green-600 rounded-full">
-                    <!-- {{ $bill['status'] }} -->
-                </span>
-
-            </div>
-
-            <div>
-                <p class="text-gray-400">PAYMENT METHOD</p>
-                <!-- <p class="font-medium">{{ $bill['payment'] }}</p> -->
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Product Table -->
-    <div class="bg-white rounded-xl shadow">
-
-        <div class="p-4 border-b font-semibold">
-            รายการสินค้าที่เข้าร้าน
-        </div>
-
-
-        <table class="w-full text-sm">
-
-            <thead class="bg-gray-50 text-gray-600 border-b">
-
-                <tr>
-                    <th class="p-4 text-left">Product Name</th>
-                    <th class="p-4 text-center">Quantity</th>
-                    <th class="p-4 text-center">Unit Price</th>
-                    <th class="p-4 text-right">Total Price</th>
-                </tr>
-
-            </thead>
-
-
-            <tbody>
-
-                @foreach($products as $item)
-
-                <tr class="border-b">
-
-                    <td class="p-4">
-                        {{ $item['name'] }}
-                    </td>
-
-                    <td class="p-4 text-center">
-                        {{ $item['qty'] }}
-                    </td>
-
-                    <td class="p-4 text-center">
-                        {{ number_format($item['price'],2) }}
-                    </td>
-
-                    <td class="p-4 text-right font-semibold">
-                        {{ number_format($item['total'],2) }}
-                    </td>
-
-                </tr>
-
-                @endforeach
-
-            </tbody>
-
-        </table>
-
-
-        <!-- Total -->
-        <div class="flex justify-end p-6 bg-gray-50 font-semibold text-lg">
-
-            ยอดรวม :
-
-            <span class="text-blue-600 ml-2">
-                {{ number_format($total,2) }}
-            </span>
-
-        </div>
-
-    </div>
-
-</div>
-
-@endsection
 </body>
+
 </html>

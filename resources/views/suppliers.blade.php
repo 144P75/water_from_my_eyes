@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
-    <title>Suppliers Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    
+    <title>Stock In</title>
 </head>
 
 <body>
     @extends('layouts.stock_layout')
 
-    @section('title', 'Suppliers')
+    @section('title', 'Stock In')
     @section('content')
     <div class="p-6">
 
@@ -37,9 +39,9 @@
 
 
         <!-- Table -->
-        <div class="bg-white rounded-xl shadow border">
+        <div class="bg-white rounded-xl shadow border overflow-x-auto">
 
-            <table class="w-full text-sm text-left">
+            <table class="w-full min-w-[800px] text-left border-collapse">
 
                 <!-- Table Head -->
                 <thead class="border-b bg-gray-50 text-gray-600">
@@ -53,11 +55,11 @@
                 </thead>
 
                 <!-- Empty Body -->
-                <tbody>
+                <tbody class="">
 
                     @forelse($purchaseOrders as $purchaseOrder)
 
-                    <tr class="border-b">
+                    <tr class="border-b group hover:bg-gray-50 transition-colors">
 
                         <td class="p-4">{{ $purchaseOrder->s_name }}</td>
 
@@ -66,9 +68,9 @@
                         <td class="p-4">{{ $purchaseOrder->po_date }}</td>
 
                         <td class="p-4">
-                            <button class="text-blue-500 hover:underline">
-                                View
-                            </button>
+                            <a href="{{ url('/stockdetail/' . $purchaseOrder->id) }}" class="text-gray-400 hover:text-primary dark:text-gray-500  transition-colors">
+                                    <span class="material-symbols-outlined">description</span>
+                            </a>
                         </td>
 
                     </tr>

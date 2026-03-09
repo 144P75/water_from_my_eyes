@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('CSS/nav.css') }}">
-    <title>Add Bill</title>
+    <title>{{ isset($bill) ? 'Edit Bill' : 'Add Bill' }}</title>
 </head>
 
 <body>
     @extends('layouts.stock_layout')
 
-    @section('title', 'Add Bill')
+    @section('title', isset($bill) ? 'Edit Bill' : 'Add Bill')
     @section('content')
     <div class="p-6">
 
@@ -39,23 +39,27 @@
         </div>
         @endif
 
-        <h1 class="text-2xl font-semibold mb-6">Add Bill</h1>
+        <h1 class="text-2xl font-semibold mb-6">{{ isset($bill) ? 'Edit Bill' : 'Add Bill' }}</h1>
 
         <div class="bg-white rounded-xl shadow p-6">
-            <form method="POST" action="{{ route('stock_in.store') }}" id="billForm">
+            <form method="POST" action="{{ isset($bill) ? route('stock_in.update',$bill->id) : route('stock_in.store') }}"
+                id="billForm">
                 @csrf
-
+                @if(isset($bill))
+                @method('PUT')
+                @endif
                 {{-- Supplier & Employee --}}
                 <div class="grid grid-cols-2 gap-6 mb-6">
                     <div>
                         <label class="text-sm text-gray-600">Select Supplier <span class="text-red-500">*</span></label>
                         <select name="supplier_id" class="w-full border rounded-lg p-2 mt-1" required>
                             <option value="">Select Supplier</option>
-                            @foreach ($suppliers as $supplier)
-                            <option value="{{ $supplier->id }}" {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
-                                {{ $supplier->s_name }}
-                            </option>
-                            @endforeach
+                            @foreach ($supplier as $sup)
+<option value="{{ $sup->id }}"
+{{ (old('supplier_id',$bill->supplier_id ?? '') == $sup->id) ? 'selected' : '' }}>
+{{ $sup->s_name }}
+</option>
+@endforeach
                         </select>
                     </div>
 
@@ -73,11 +77,13 @@
                     <p class="text-sm text-gray-600 mb-2">Payment Method <span class="text-red-500">*</span></p>
                     <div class="flex gap-4">
                         <label class="flex items-center">
-                            <input type="radio" name="po_payment" value="cash" {{ old('po_payment') == 'cash' ? 'checked' : '' }} required class="mr-2">
+                            <input type="radio" name="po_payment" value="cash" {{ old('po_payment',$bill->po_payment ?? '') == 'cash' ? 'checked' : '' }} required class="mr-2">
                             Cash
                         </label>
                         <label class="flex items-center">
-                            <input type="radio" name="po_payment" value="transfer" {{ old('po_payment') == 'transfer' ? 'checked' : '' }} class="mr-2">
+                            <input type="radio" name="po_payment" value="transfer"
+                                {{ old('po_payment',$bill->po_payment ?? '') == 'transfer' ? 'checked' : '' }}
+                                class="mr-2">
                             Transfer
                         </label>
                     </div>
@@ -107,7 +113,49 @@
                             </tr>
                         </thead>
                         <tbody id="product-table">
-                            {{-- Products will be added here via JavaScript --}}
+
+                            @if(isset($items))
+                            @foreach($items as $item)
+
+                            <tr>
+
+                                <td class="p-3">
+                                    {{ $item->p_name }}
+                                    <input type="hidden" name="product_id[]" value="{{ $item->product_id }}">
+                                </td>
+
+                                <td>
+                                    <input type="number"
+                                        name="pd_quantity[]"
+                                        value="{{ $item->pd_quantity }}"
+                                        class="border p-1 rounded">
+                                </td>
+
+                                <td>
+                                    <input type="number"
+                                        name="pd_cost_per_pack[]"
+                                        value="{{ $item->pd_cost_per_pack }}"
+                                        class="border p-1 rounded">
+                                </td>
+
+                                <td>
+                                    <input type="date"
+                                        name="exp_date[]"
+                                        value="{{ $item->exp_date }}"
+                                        class="border p-1 rounded">
+                                </td>
+
+                                <td>
+                                    <button type="button" onclick="removeProduct(this)" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                                        Remove
+                                    </button>
+                                </td>
+
+                            </tr>
+
+                            @endforeach
+                            @endif
+
                         </tbody>
                     </table>
                 </div>
@@ -122,7 +170,7 @@
 
                         <div class="space-y-3">
                             <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
-                                Save Bill
+                                {{ isset($bill) ? 'Update Bill' : 'Save Bill' }}
                             </button>
                             <a href="{{ route('suppliers') }}" class="block w-full border py-3 rounded-lg text-center hover:bg-gray-50">
                                 Cancel
@@ -168,7 +216,7 @@
                 </div>
 
                 <button type="button" class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-200">
-                    🔍 Search
+                    Search
                 </button>
 
 
