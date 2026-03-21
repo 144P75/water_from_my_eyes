@@ -304,7 +304,8 @@
                                 <th class="px-6 py-4 text-left">Stock ID</th>
                                 <th class="px-6 py-4 text-left">Received</th>
                                 <th class="px-6 py-4 text-left">Remaining</th>
-                                <th class="px-6 py-4 text-left">Cost/Pack</th>
+                                <th class="px-6 py-4 text-left">Unit</th>
+                                <th class="px-6 py-4 text-left">Cost/Unit</th>
                                 <th class="px-6 py-4 text-left">Received Date</th>
                                 <th class="px-6 py-4 text-left">Exp Date</th>
                             </tr>
@@ -325,6 +326,7 @@
                                     <td class="px-6 py-4">{{ $stock->id }}</td>
                                     <td class="px-6 py-4">{{ $stock->quantity_received }}</td>
                                     <td class="px-6 py-4 font-medium">{{ $stock->quantity_remaining }}</td>
+                                    <td class="px-6 py-4">Box</td>
                                     <td class="px-6 py-4">{{ number_format($stock->cost_per_pack, 2) }}</td>
                                     <td class="px-6 py-4">
                                         {{ $stock->received_date ? $stock->received_date->format('Y-m-d') : '-' }}</td>
@@ -494,17 +496,6 @@
                                 <input type="number" step="0.01" name="p_price"
                                     class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
                             </div>
-
-                            <!-- Product Size -->
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">
-                                    Product Size
-                                </label>
-                                <input type="number" name="p_size"
-                                    class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
-                            </div>
-
-                            <!-- Barcode -->
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">
                                     Barcode
@@ -512,6 +503,37 @@
                                 <input type="text" name="barcode"
                                     class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
                             </div>
+                            <!-- Product Size -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Product Size
+                                </label>
+                                </label>
+                                    <select name="category_id"
+                                        class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                                        <option value="">Select</option>
+                                        <option value="box">Box</option>
+                                        <option value="pack">Pack</option>
+                                        <option value="bottle">Pallet</option>
+                                    </select>
+                            </div>
+
+
+                            <!-- Barcode -->
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                   Quantity
+                                </label>
+                                    <input type="text" name="barcode"
+                                    class="w-full rounded-lg border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm">
+                            </div>
+
+
+                            </div>
+
+
+
 
                         </div>
 
