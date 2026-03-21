@@ -24,8 +24,6 @@
                 </h2>
                 <p class="text-gray-500 text-sm">
                     Comprehensive view of your wholesale transaction performance.
-                </p>
-            </div>
 
 
         </div>
