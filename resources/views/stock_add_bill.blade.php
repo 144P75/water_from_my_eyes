@@ -72,22 +72,69 @@
                     </div>
                 </div>
 
-                {{-- Payment Method --}}
-                <div class="mb-6">
-                    <p class="text-sm text-gray-600 mb-2">Payment Method <span class="text-red-500">*</span></p>
-                    <div class="flex gap-4">
-                        <label class="flex items-center">
-                            <input type="radio" name="po_payment" value="cash" {{ old('po_payment',$bill->po_payment ?? '') == 'cash' ? 'checked' : '' }} required class="mr-2">
-                            Cash
-                        </label>
-                        <label class="flex items-center">
-                            <input type="radio" name="po_payment" value="transfer"
-                                {{ old('po_payment',$bill->po_payment ?? '') == 'transfer' ? 'checked' : '' }}
-                                class="mr-2">
-                            Transfer
-                        </label>
-                    </div>
-                </div>
+                <div class="flex gap-8 mb-6">
+    {{-- Payment Method --}}
+    <div>
+        <p class="text-sm text-gray-600 mb-2">Payment Method <span class="text-red-500">*</span></p>
+        <div class="flex gap-4">
+            <label class="flex items-center">
+                <input type="radio" name="po_payment" value="cash" {{ old('po_payment',$bill->po_payment ?? '') == 'cash' ? 'checked' : '' }} required class="mr-2">
+                Cash
+            </label>
+            <label class="flex items-center">
+                <input type="radio" name="po_payment" value="transfer" {{ old('po_payment',$bill->po_payment ?? '') == 'transfer' ? 'checked' : '' }} class="mr-2">
+                Transfer
+            </label>
+            <label class="flex items-center">
+                <input type="radio" name="po_payment" value="credit" {{ old('po_payment',$bill->po_payment ?? '') == 'credit' ? 'checked' : '' }} class="mr-2">
+                Credit
+            </label>
+        </div>
+    </div>
+
+    {{-- Status --}}
+    <div>
+        <p class="text-sm text-gray-600 mb-2">Status <span class="text-red-500">*</span></p>
+        <div class="flex gap-4">
+            <label class="flex items-center">
+                <input type="radio" name="po_status" value="pending" required class="mr-2">
+                Pending
+            </label>
+            <label class="flex items-center">
+                <input type="radio" name="po_status" value="completed" class="mr-2">
+                Paid
+            </label>
+        </div>
+    </div>
+    <div>
+        <p class="text-sm text-gray-600 mb-2">Transaction <span class="text-red-500">*</span></p>
+        <div class="flex gap-4">
+            <label class="flex items-center">
+                <input type="radio" name="po_status" value="pending"  required class="mr-2">
+                Store Pickup
+            </label>
+            <label class="flex items-center">
+                <input type="radio" name="po_status" value="completed"  class="mr-2">
+                Seller Own Fleet
+            </label>
+        </div>
+    </div>
+
+    {{-- วันครบกำหนดชำระ --}}
+    <div>
+        <p class="text-sm text-gray-600 mb-2">วันครบกำหนดชำระ</p>
+        <input type="date" name="due_date" value=""
+            class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </div>
+
+    {{-- วันที่ชำระ --}}
+    <div>
+        <p class="text-sm text-gray-600 mb-2">วันที่ชำระ</p>
+        <input type="date" name="payment_date" value=""
+            class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </div>
+</div>
+
 
                 {{-- Products List Header --}}
                 <div class="flex justify-between items-center mb-3 mt-8">
@@ -107,7 +154,8 @@
                             <tr>
                                 <th class="p-3 text-left">PRODUCT</th>
                                 <th class="p-3 text-center">QUANTITY</th>
-                                <th class="p-3 text-center">COST (Per pack)</th>
+                                <th class="p-3 text-center">UNIT</th>
+                                <th class="p-3 text-center">COST (Per Unit)</th>
                                 <th class="p-3 text-center">EXP DATE</th>
                                 <th class="p-3"></th>
                             </tr>
@@ -130,6 +178,15 @@
                                         value="{{ $item->pd_quantity }}"
                                         class="border p-1 rounded">
                                 </td>
+
+                                <td class="p-3 text-center">
+    <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="">-- เลือกหน่วย --</option>
+        <option value="pallet">พาเลท</option>
+        <option value="crate">ลัง</option>
+        <option value="pack">แพ็ค</option>
+    </select>
+</td>
 
                                 <td>
                                     <input type="number"
@@ -317,6 +374,14 @@
                             required
                         >
                     </td>
+                    <td class="p-3 text-center">
+    <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="">-- Select Unit --</option>
+        <option value="pallet">Pallet</option>
+        <option value="box">Box</option>
+        <option value="pack">Pack</option>
+    </select>
+</td>
                     <td class="p-3 text-center">
                         <input
                             type="number"
