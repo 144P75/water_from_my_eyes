@@ -97,7 +97,7 @@
                 <!-- History Table -->
                 <section class="space-y-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-bold text-text-main">Credit Usage History</h2>
+                        <h2 class="text-xl font-bold text-text-main">History</h2>
                     </div>
                     <div class="bg-white rounded-[2rem] shadow-sm border border-border-base overflow-hidden">
                         <div class="overflow-x-auto">

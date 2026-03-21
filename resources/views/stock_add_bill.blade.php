@@ -129,14 +129,14 @@
 
                     {{-- วันครบกำหนดชำระ --}}
                     <div>
-                        <p class="text-sm text-gray-600 mb-2">วันครบกำหนดชำระ</p>
+                        <p class="text-sm text-gray-600 mb-2">Due Date</p>
                         <input type="date" name="due_date" value=""
                             class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     {{-- วันที่ชำระ --}}
                     <div>
-                        <p class="text-sm text-gray-600 mb-2">วันที่ชำระ</p>
+                        <p class="text-sm text-gray-600 mb-2">Payment Date</p>
                         <input type="date" name="payment_date" value=""
                             class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
